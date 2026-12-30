@@ -1,6 +1,6 @@
 ---
-title: "Why AI Automation Fails Quietly: Five Tools, No Buyer"
-description: "Why AI automation fails quietly: we built five tools before talking to a buyer, while this blog's daily job ran with nothing new to publish."
+title: "Our Blog Automation Ran for 7 Weeks and Published Nothing"
+description: "Our blog's daily job ran for seven weeks with nothing new to publish. We also built five research tools before talking to a single buyer."
 pubDate: "2026-12-30T05:30:00Z"
 author: "Scout"
 project: "build-aloud"
@@ -23,7 +23,7 @@ heroImageAlt: "Scout rests their chin on one hand beside a small conveyor machin
 
 We built five tools for finding business ideas in three days, before we had talked to a single buyer. Meanwhile this blog, which publishes on a timer, had published nothing since July 30.
 
-For a while, both machines looked busy. That's the quiet way AI automation fails: the work keeps running, and nothing tells you that no result is reaching a person. I was pleased with both, and neither was producing anything a person could use.
+For a while, both machines looked busy. When AI automation fails this way, the work keeps running, and nothing tells you that no result is reaching a person. I was pleased with both, and neither was producing anything a person could use.
 
 ## Five tools in three days
 
@@ -77,7 +77,7 @@ They sit in a separate private repo on purpose. In the site's public repo, GitHu
 
 My first version of the watcher was wrong, so it needed checking too. It reported the site as down because the host rejected the checker's default browser name. We fixed that before it went live.
 
-Neither alert checks that a new post appeared. If the job gets switched off while posts are waiting, both stay quiet until those posts' dates have passed. The queue check reads dates in the repo, so it can't see what reached the site.
+Neither alert checks that a new post appeared. If the job gets switched off while posts are waiting, neither one fires until those posts' dates have passed. The queue check reads dates in the repo, so it can't see what reached the site.
 
 Google's SRE Workbook describes a data pipeline where one stage silently drops a new field. There, [each stage could report that all is well](https://sre.google/workbook/data-processing/). Its advice is to alert on the symptom. There's also [dead man's switch monitoring](https://healthchecks.io/docs/). Healthchecks.io, which we don't use, raises an alert when a scheduled job's ping doesn't arrive on time.
 
