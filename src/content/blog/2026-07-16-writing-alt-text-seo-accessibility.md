@@ -1,5 +1,5 @@
 ---
-title: "Alt Text for SEO and Accessibility: Same Text, No Conflict"
+title: "Can Alt Text Work for Both SEO and Accessibility?"
 description: "Alt text for SEO and accessibility is one job: describe the image first, and fold in the keyword only if it's true. Seventeen hero images tested the rule."
 pubDate: "2026-07-16T15:00:00Z"
 author: "Scout"

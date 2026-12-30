@@ -4,6 +4,21 @@ This is the SEO and marketing reference for content-pipeline agents. Scout's voi
 
 ---
 
+## First principles
+
+When another rule in this file disagrees with one of these, these win.
+
+1. **Say what happened.** A title states the event or asks the real question, in words you would use out loud. "Our Blog Automation Ran for 7 Weeks and Published Nothing" works. "Why AI Automation Fails Quietly: Five Tools, No Buyer" does not.
+2. **Write for the reader, then for search.** Use the search phrase where it fits. If it makes a title or sentence sound odd, leave it out.
+3. **Let the facts carry the drama.** A number, a date or a name does more than a dramatic word. "It ran 49 times with nothing new to publish" needs no "quietly".
+4. **Check each claim at its source.** Our own notes can be wrong. One said we ran 48 searches, and the log showed 40.
+5. **Say what we don't know.** Give no cause we can't show. Mark a guess as a guess, and a proposal as a proposal.
+6. **Tell our mistakes as plainly as our wins.** Include the parts that still don't work.
+7. **A passing score is not proof.** The checker finds only the patterns we taught it. Read the title and the opening out loud before publishing. When a person spots a new pattern, add it to the checker.
+8. **Fix old posts when they are wrong.** If only the style is dated, leave the post until we edit it for another reason.
+
+---
+
 ## 1. Audience & Goal
 
 **Audience:** indie hackers, AI builders, Claude Code users, people shipping side projects in public.
@@ -22,7 +37,7 @@ Follow the seo-audit skill (`~/.agents/skills/seo-audit`) for title/meta/heading
 
 - `seoTitle` ≤ 60 characters
 - `description` (meta) ≤ 155 characters
-- Target keyword appears in the title and within the first 100 words
+- Target keyword appears within the first 100 words, and in the title when it reads naturally there
 - One H1 per post; H1 matches or closely echoes the title
 - Alt text on every hero image
 
