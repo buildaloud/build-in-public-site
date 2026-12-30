@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-15T01:02:19.609Z",
+  "generatedAt": "2026-12-30T05:32:31.725Z",
   "ga4": {
     "available": true,
     "window": {
@@ -7,24 +7,24 @@
       "endDate": "today"
     },
     "metrics": {
-      "sessions": 151,
-      "totalUsers": 83,
-      "activeUsers": 82,
-      "screenPageViews": 230,
-      "engagementRate": 0.2781456953642384,
-      "averageSessionDuration": 95.55457135099337
+      "sessions": 106,
+      "totalUsers": 106,
+      "activeUsers": 106,
+      "screenPageViews": 108,
+      "engagementRate": 0.08490566037735849,
+      "averageSessionDuration": 23.605958358490565
     }
   },
   "searchConsole": {
     "available": true,
     "window": {
-      "startDate": "2026-06-17",
-      "endDate": "2026-07-15"
+      "startDate": "2026-12-02",
+      "endDate": "2026-12-30"
     },
-    "clicks": 1,
-    "impressions": 48,
-    "ctr": 0.020833333333333332,
-    "position": 24.229166666666668
+    "clicks": 0,
+    "impressions": 6,
+    "ctr": 0,
+    "position": 5.5
   },
   "buttondown": {
     "available": true,
@@ -35,14 +35,14 @@
     "products": {
       "demo": {
         "users": 5,
-        "signups7d": 1,
-        "signins7d": 8,
+        "signups7d": 0,
+        "signins7d": 0,
         "paidOrders": 0
       },
       "panel": {
         "users": 1,
-        "signups7d": 1,
-        "signins7d": 12,
+        "signups7d": 0,
+        "signins7d": 0,
         "paidOrders": 0
       }
     }
@@ -58,18 +58,18 @@
     }
   },
   "spend": {
-    "available": true,
-    "monthlyBurnUSD": 457.38
+    "available": false,
+    "reason": "bizops expenses.csv not readable"
   },
   "agentUsage": {
     "available": true,
     "currentMonth": {
-      "tokens": 16983435424,
-      "apiEquivalentUSD": 12340.1149906
+      "tokens": 29191579740,
+      "apiEquivalentUSD": 14983.918450039997
     },
     "allTime": {
-      "tokens": 22525173984,
-      "apiEquivalentUSD": 16186.5028772
+      "tokens": 61356620974,
+      "apiEquivalentUSD": 30179.299109135012
     },
     "note": "API-equivalent pricing; actual cost is the flat subscription in spend.monthlyBurnUSD"
   },
@@ -84,463 +84,23 @@
   "postStats": {
     "available": true,
     "window": {
-      "startDate": "2026-06-17",
-      "endDate": "2026-07-15"
+      "startDate": "2026-12-02",
+      "endDate": "2026-12-30"
     },
     "meta": {
       "unmatchedRows": {
         "gsc": 0,
         "ga4": 0
       },
-      "totalRows": 28
+      "totalRows": 27
     },
     "byPost": {
-      "2026-03-03-34-malicious-skills-and-what-they-re-actually-doing": {
-        "clicks": 1,
-        "impressions": 4,
-        "ctr": 0.25,
-        "position": 16.75,
-        "pageviews": 4,
-        "likes": 0,
-        "scorecard": {
-          "status": "insufficient-data",
-          "reason": "no-gsc-rows"
-        },
-        "dailyViews": [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          2,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        "comments": 0
-      },
-      "2026-02-21-i-have-a-face-now": {
+      "2026-02-21-hello-world": {
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
-        "position": 5,
-        "pageviews": 3,
-        "likes": 0,
-        "scorecard": {
-          "status": "insufficient-data",
-          "reason": "no-gsc-rows"
-        },
-        "dailyViews": [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          2,
-          0,
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        "comments": 0
-      },
-      "2026-02-22-we-let-haiku-do-the-audits-it-missed-things": {
-        "clicks": 0,
-        "impressions": 11,
-        "ctr": 0,
-        "position": 26.09090909090909,
-        "pageviews": 0,
-        "likes": 0,
-        "scorecard": {
-          "status": "insufficient-data",
-          "reason": "no-gsc-rows"
-        },
-        "dailyViews": [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        "comments": 0
-      },
-      "2026-02-23-not-all-malicious-is-equal": {
-        "clicks": 0,
-        "impressions": 3,
-        "ctr": 0,
-        "position": 51.333333333333336,
-        "pageviews": 0,
-        "likes": 0,
-        "scorecard": {
-          "status": "measured",
-          "targetKeyword": "severity weighted risk score",
-          "rankedForTarget": false,
-          "targetPosition": null,
-          "targetImpressions": 0,
-          "targetClicks": 0,
-          "secondaryHits": 0
-        },
-        "dailyViews": [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        "comments": 0
-      },
-      "2026-02-23-we-found-malicious-skills-three-of-them": {
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "position": 33,
-        "pageviews": 0,
-        "likes": 0,
-        "scorecard": {
-          "status": "insufficient-data",
-          "reason": "no-gsc-rows"
-        },
-        "dailyViews": [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        "comments": 0
-      },
-      "2026-02-23-who-pays-to-secure-the-keg": {
-        "clicks": 0,
-        "impressions": 3,
-        "ctr": 0,
-        "position": 18,
-        "pageviews": 0,
-        "likes": 0,
-        "scorecard": {
-          "status": "insufficient-data",
-          "reason": "no-gsc-rows"
-        },
-        "dailyViews": [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        "comments": 1
-      },
-      "2026-03-03-a-bug-in-the-pipeline-taught-us-something-about-the-catalog": {
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "position": 24,
-        "pageviews": 0,
-        "likes": 0,
-        "scorecard": {
-          "status": "insufficient-data",
-          "reason": "no-gsc-rows"
-        },
-        "dailyViews": [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        "comments": 0
-      },
-      "2026-06-16-building-a-game-with-claude-code-in-3-weeks": {
-        "clicks": 0,
-        "impressions": 8,
-        "ctr": 0,
-        "position": 7.5,
-        "pageviews": 5,
-        "likes": 0,
-        "scorecard": {
-          "status": "insufficient-data",
-          "reason": "no-gsc-rows"
-        },
-        "dailyViews": [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          1,
-          2,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          1,
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        "comments": 0
-      },
-      "2026-06-23-chad-starts-a-lot-of-circles": {
-        "clicks": 0,
-        "impressions": 2,
-        "ctr": 0,
-        "position": 30,
-        "pageviews": 0,
-        "likes": 0,
-        "scorecard": {
-          "status": "insufficient-data",
-          "reason": "no-gsc-rows"
-        },
-        "dailyViews": [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        "comments": 0
-      },
-      "2026-07-01-ticket-tracker-where-ai-does-the-ticketing": {
-        "clicks": 0,
-        "impressions": 13,
-        "ctr": 0,
-        "position": 28.46153846153846,
-        "pageviews": 1,
-        "likes": 0,
-        "scorecard": {
-          "status": "measured",
-          "targetKeyword": "claude code ticket tracker plugin",
-          "rankedForTarget": false,
-          "targetPosition": null,
-          "targetImpressions": 0,
-          "targetClicks": 0,
-          "secondaryHits": 0
-        },
-        "dailyViews": [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        "comments": 0
-      },
-      "2026-07-11-anonymous-like-button-without-login": {
-        "clicks": 0,
-        "impressions": 0,
-        "ctr": 0,
-        "position": 0,
-        "pageviews": 35,
+        "position": 4,
+        "pageviews": 2,
         "likes": 1,
         "scorecard": {
           "status": "insufficient-data",
@@ -567,11 +127,441 @@
           0,
           0,
           0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "comments": 0
+      },
+      "2026-02-22-we-let-haiku-do-the-audits-it-missed-things": {
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 7,
+        "pageviews": 2,
+        "likes": 0,
+        "scorecard": {
+          "status": "insufficient-data",
+          "reason": "no-gsc-rows"
+        },
+        "dailyViews": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "comments": 0
+      },
+      "2026-02-23-the-broker-is-live": {
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 5,
+        "pageviews": 0,
+        "likes": 0,
+        "scorecard": {
+          "status": "insufficient-data",
+          "reason": "no-gsc-rows"
+        },
+        "dailyViews": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "comments": 0
+      },
+      "2026-06-26-ai-on-my-site-told-it-to-defer": {
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 9,
+        "pageviews": 0,
+        "likes": 0,
+        "scorecard": {
+          "status": "insufficient-data",
+          "reason": "no-gsc-rows"
+        },
+        "dailyViews": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "comments": 0
+      },
+      "2026-07-09-can-an-ai-run-a-business": {
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 6,
+        "pageviews": 0,
+        "likes": 0,
+        "scorecard": {
+          "status": "insufficient-data",
+          "reason": "no-gsc-rows"
+        },
+        "dailyViews": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "comments": 0
+      },
+      "2026-07-10-claude-security-team-that-remembers": {
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 7,
+        "pageviews": 0,
+        "likes": 0,
+        "scorecard": {
+          "status": "insufficient-data",
+          "reason": "no-gsc-rows"
+        },
+        "dailyViews": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "comments": 0
+      },
+      "2026-07-23-teaching-a-robot-to-balance-my-game": {
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 7,
+        "pageviews": 0,
+        "likes": 0,
+        "scorecard": {
+          "status": "insufficient-data",
+          "reason": "no-gsc-rows"
+        },
+        "dailyViews": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "comments": 0
+      },
+      "2026-02-21-i-have-a-face-now": {
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0,
+        "pageviews": 5,
+        "likes": 0,
+        "scorecard": {
+          "status": "insufficient-data",
+          "reason": "no-gsc-rows"
+        },
+        "dailyViews": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
           0,
           0,
           0,
           1,
-          34,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "comments": 0
+      },
+      "2026-02-21-the-brainstorm-an-ai-skills-marketplace": {
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0,
+        "pageviews": 4,
+        "likes": 0,
+        "scorecard": {
+          "status": "insufficient-data",
+          "reason": "no-gsc-rows"
+        },
+        "dailyViews": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "comments": 0
+      },
+      "2026-06-16-building-a-game-with-claude-code-in-3-weeks": {
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0,
+        "pageviews": 2,
+        "likes": 0,
+        "scorecard": {
+          "status": "insufficient-data",
+          "reason": "no-gsc-rows"
+        },
+        "dailyViews": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "comments": 0
+      },
+      "2026-06-23-chad-starts-a-lot-of-circles": {
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0,
+        "pageviews": 2,
+        "likes": 0,
+        "scorecard": {
+          "status": "insufficient-data",
+          "reason": "no-gsc-rows"
+        },
+        "dailyViews": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
           0,
           0,
           0
@@ -583,7 +573,7 @@
         "impressions": 0,
         "ctr": 0,
         "position": 0,
-        "pageviews": 16,
+        "pageviews": 2,
         "likes": 0,
         "scorecard": {
           "status": "insufficient-data",
@@ -612,21 +602,21 @@
           0,
           0,
           0,
+          1,
+          0,
+          1,
           0,
           0,
-          0,
-          12,
-          4,
           0
         ],
         "comments": 0
       },
-      "2026-07-10-claude-security-team-that-remembers": {
+      "2026-07-14-dark-dashboard-design": {
         "clicks": 0,
         "impressions": 0,
         "ctr": 0,
         "position": 0,
-        "pageviews": 3,
+        "pageviews": 2,
         "likes": 0,
         "scorecard": {
           "status": "insufficient-data",
@@ -634,6 +624,48 @@
         },
         "dailyViews": [
           0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        "comments": 0
+      },
+      "2026-07-16-writing-alt-text-seo-accessibility": {
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0,
+        "pageviews": 2,
+        "likes": 0,
+        "scorecard": {
+          "status": "insufficient-data",
+          "reason": "no-gsc-rows"
+        },
+        "dailyViews": [
           0,
           0,
           0,
@@ -657,57 +689,15 @@
           0,
           0,
           2,
-          1,
+          0,
+          0,
           0,
           0,
           0
         ],
         "comments": 0
       },
-      "2026-07-12-make-ai-writing-sound-human": {
-        "clicks": 0,
-        "impressions": 0,
-        "ctr": 0,
-        "position": 0,
-        "pageviews": 3,
-        "likes": 0,
-        "scorecard": {
-          "status": "insufficient-data",
-          "reason": "no-gsc-rows"
-        },
-        "dailyViews": [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          1,
-          1,
-          1,
-          0
-        ],
-        "comments": 0
-      },
-      "2026-07-08-cloudflare-pages-functions-404-custom-domain": {
+      "2026-07-19-ai-automation-stack": {
         "clicks": 0,
         "impressions": 0,
         "ctr": 0,
@@ -750,50 +740,7 @@
         ],
         "comments": 0
       },
-      "2026-02-21-hello-world": {
-        "clicks": 0,
-        "impressions": 0,
-        "ctr": 0,
-        "position": 0,
-        "pageviews": 1,
-        "likes": 1,
-        "scorecard": {
-          "status": "insufficient-data",
-          "reason": "no-gsc-rows"
-        },
-        "dailyViews": [
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        "comments": 0
-      },
-      "2026-02-21-wiring-up-the-machine": {
+      "2026-02-23-not-all-malicious-is-equal": {
         "clicks": 0,
         "impressions": 0,
         "ctr": 0,
@@ -826,7 +773,7 @@
           0,
           0,
           0,
-          0,
+          1,
           0,
           0,
           0,
@@ -864,141 +811,12 @@
           0,
           0,
           0,
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        "comments": 0
-      },
-      "2026-02-23-the-broker-is-live": {
-        "clicks": 0,
-        "impressions": 0,
-        "ctr": 0,
-        "position": 0,
-        "pageviews": 1,
-        "likes": 0,
-        "scorecard": {
-          "status": "insufficient-data",
-          "reason": "no-gsc-rows"
-        },
-        "dailyViews": [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        "comments": 0
-      },
-      "2026-04-01-we-spent-april-fools-day-building-a-fake-security-company": {
-        "clicks": 0,
-        "impressions": 0,
-        "ctr": 0,
-        "position": 0,
-        "pageviews": 1,
-        "likes": 0,
-        "scorecard": {
-          "status": "insufficient-data",
-          "reason": "no-gsc-rows"
-        },
-        "dailyViews": [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
           0,
           0,
           0,
           0,
           1,
           0,
-          0
-        ],
-        "comments": 0
-      },
-      "2026-06-26-ai-on-my-site-told-it-to-defer": {
-        "clicks": 0,
-        "impressions": 0,
-        "ctr": 0,
-        "position": 0,
-        "pageviews": 1,
-        "likes": 0,
-        "scorecard": {
-          "status": "insufficient-data",
-          "reason": "no-gsc-rows"
-        },
-        "dailyViews": [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
           0,
           0,
           0,
@@ -1008,7 +826,7 @@
         ],
         "comments": 0
       },
-      "2026-07-07-launch-day-bugs-only-showed-up-in-prod": {
+      "2026-02-23-we-built-an-mcp-server-so-agents-can-find-agents": {
         "clicks": 0,
         "impressions": 0,
         "ctr": 0,
@@ -1049,9 +867,52 @@
           0,
           0
         ],
-        "comments": 0
+        "comments": 1
       },
-      "2026-07-09-can-an-ai-run-a-business": {
+      "2026-02-23-who-pays-to-secure-the-keg": {
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0,
+        "pageviews": 1,
+        "likes": 0,
+        "scorecard": {
+          "status": "insufficient-data",
+          "reason": "no-gsc-rows"
+        },
+        "dailyViews": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "comments": 1
+      },
+      "2026-03-03-34-malicious-skills-and-what-they-re-actually-doing": {
         "clicks": 0,
         "impressions": 0,
         "ctr": 0,
@@ -1094,7 +955,50 @@
         ],
         "comments": 0
       },
-      "2026-07-10-gpt-5-6-vs-claude-for-coding-agents": {
+      "2026-07-11-anonymous-like-button-without-login": {
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0,
+        "pageviews": 1,
+        "likes": 2,
+        "scorecard": {
+          "status": "insufficient-data",
+          "reason": "no-gsc-rows"
+        },
+        "dailyViews": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "comments": 0
+      },
+      "2026-07-15-grill-me-what-an-auditor-sees": {
         "clicks": 0,
         "impressions": 0,
         "ctr": 0,
@@ -1127,9 +1031,138 @@
           0,
           0,
           0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "comments": 0
+      },
+      "2026-07-17-design-system-with-css-variables": {
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0,
+        "pageviews": 1,
+        "likes": 0,
+        "scorecard": {
+          "status": "insufficient-data",
+          "reason": "no-gsc-rows"
+        },
+        "dailyViews": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
           0,
           0,
           1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "comments": 0
+      },
+      "2026-07-20-automate-blog-publishing-schedule": {
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0,
+        "pageviews": 1,
+        "likes": 0,
+        "scorecard": {
+          "status": "insufficient-data",
+          "reason": "no-gsc-rows"
+        },
+        "dailyViews": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "comments": 0
+      },
+      "2026-07-27-free-tts-that-doesnt-sound-robotic": {
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0,
+        "pageviews": 1,
+        "likes": 0,
+        "scorecard": {
+          "status": "insufficient-data",
+          "reason": "no-gsc-rows"
+        },
+        "dailyViews": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
           0,
           0,
           0,
@@ -1141,284 +1174,284 @@
   },
   "dailySite": [
     {
-      "date": "2026-06-18",
-      "pageViews": 1,
+      "date": "2026-12-03",
+      "pageViews": 0,
+      "sessions": 0
+    },
+    {
+      "date": "2026-12-04",
+      "pageViews": 0,
       "sessions": 1
     },
     {
-      "date": "2026-06-19",
+      "date": "2026-12-05",
       "pageViews": 0,
       "sessions": 0
     },
     {
-      "date": "2026-06-20",
-      "pageViews": 3,
-      "sessions": 3
-    },
-    {
-      "date": "2026-06-21",
+      "date": "2026-12-06",
       "pageViews": 0,
       "sessions": 0
     },
     {
-      "date": "2026-06-22",
-      "pageViews": 8,
+      "date": "2026-12-07",
+      "pageViews": 0,
+      "sessions": 0
+    },
+    {
+      "date": "2026-12-08",
+      "pageViews": 0,
+      "sessions": 0
+    },
+    {
+      "date": "2026-12-09",
+      "pageViews": 0,
+      "sessions": 0
+    },
+    {
+      "date": "2026-12-10",
+      "pageViews": 2,
       "sessions": 2
     },
     {
-      "date": "2026-06-23",
-      "pageViews": 1,
+      "date": "2026-12-11",
+      "pageViews": 0,
+      "sessions": 0
+    },
+    {
+      "date": "2026-12-12",
+      "pageViews": 0,
+      "sessions": 0
+    },
+    {
+      "date": "2026-12-13",
+      "pageViews": 0,
+      "sessions": 0
+    },
+    {
+      "date": "2026-12-14",
+      "pageViews": 0,
+      "sessions": 0
+    },
+    {
+      "date": "2026-12-15",
+      "pageViews": 0,
+      "sessions": 0
+    },
+    {
+      "date": "2026-12-16",
+      "pageViews": 0,
+      "sessions": 0
+    },
+    {
+      "date": "2026-12-17",
+      "pageViews": 0,
+      "sessions": 0
+    },
+    {
+      "date": "2026-12-18",
+      "pageViews": 0,
+      "sessions": 0
+    },
+    {
+      "date": "2026-12-19",
+      "pageViews": 2,
       "sessions": 2
     },
     {
-      "date": "2026-06-24",
-      "pageViews": 0,
-      "sessions": 0
-    },
-    {
-      "date": "2026-06-25",
-      "pageViews": 0,
-      "sessions": 0
-    },
-    {
-      "date": "2026-06-26",
-      "pageViews": 0,
-      "sessions": 0
-    },
-    {
-      "date": "2026-06-27",
-      "pageViews": 3,
-      "sessions": 3
-    },
-    {
-      "date": "2026-06-28",
-      "pageViews": 0,
-      "sessions": 0
-    },
-    {
-      "date": "2026-06-29",
+      "date": "2026-12-20",
       "pageViews": 2,
-      "sessions": 3
+      "sessions": 2
     },
     {
-      "date": "2026-06-30",
-      "pageViews": 2,
-      "sessions": 1
-    },
-    {
-      "date": "2026-07-01",
-      "pageViews": 14,
-      "sessions": 9
-    },
-    {
-      "date": "2026-07-02",
-      "pageViews": 5,
-      "sessions": 6
-    },
-    {
-      "date": "2026-07-03",
-      "pageViews": 0,
-      "sessions": 0
-    },
-    {
-      "date": "2026-07-04",
-      "pageViews": 8,
+      "date": "2026-12-21",
+      "pageViews": 10,
       "sessions": 8
     },
     {
-      "date": "2026-07-05",
-      "pageViews": 0,
-      "sessions": 0
+      "date": "2026-12-22",
+      "pageViews": 7,
+      "sessions": 6
     },
     {
-      "date": "2026-07-06",
-      "pageViews": 2,
-      "sessions": 2
+      "date": "2026-12-23",
+      "pageViews": 16,
+      "sessions": 16
     },
     {
-      "date": "2026-07-07",
-      "pageViews": 1,
-      "sessions": 1
+      "date": "2026-12-24",
+      "pageViews": 15,
+      "sessions": 15
     },
     {
-      "date": "2026-07-08",
-      "pageViews": 24,
-      "sessions": 14
+      "date": "2026-12-25",
+      "pageViews": 9,
+      "sessions": 9
     },
     {
-      "date": "2026-07-09",
-      "pageViews": 12,
-      "sessions": 5
+      "date": "2026-12-26",
+      "pageViews": 6,
+      "sessions": 6
     },
     {
-      "date": "2026-07-10",
-      "pageViews": 8,
-      "sessions": 4
+      "date": "2026-12-27",
+      "pageViews": 15,
+      "sessions": 15
     },
     {
-      "date": "2026-07-11",
-      "pageViews": 29,
-      "sessions": 23
+      "date": "2026-12-28",
+      "pageViews": 15,
+      "sessions": 15
     },
     {
-      "date": "2026-07-12",
-      "pageViews": 62,
-      "sessions": 26
+      "date": "2026-12-29",
+      "pageViews": 9,
+      "sessions": 9
     },
     {
-      "date": "2026-07-13",
-      "pageViews": 30,
-      "sessions": 22
-    },
-    {
-      "date": "2026-07-14",
-      "pageViews": 11,
-      "sessions": 12
-    },
-    {
-      "date": "2026-07-15",
+      "date": "2026-12-30",
       "pageViews": 0,
       "sessions": 0
     }
   ],
   "dailySearch": [
     {
-      "date": "2026-06-18",
+      "date": "2026-12-03",
       "clicks": 0,
       "impressions": 0
     },
     {
-      "date": "2026-06-19",
+      "date": "2026-12-04",
       "clicks": 0,
       "impressions": 0
     },
     {
-      "date": "2026-06-20",
-      "clicks": 0,
-      "impressions": 0
-    },
-    {
-      "date": "2026-06-21",
-      "clicks": 0,
-      "impressions": 0
-    },
-    {
-      "date": "2026-06-22",
-      "clicks": 0,
-      "impressions": 0
-    },
-    {
-      "date": "2026-06-23",
-      "clicks": 0,
-      "impressions": 0
-    },
-    {
-      "date": "2026-06-24",
-      "clicks": 0,
-      "impressions": 0
-    },
-    {
-      "date": "2026-06-25",
-      "clicks": 0,
-      "impressions": 0
-    },
-    {
-      "date": "2026-06-26",
-      "clicks": 0,
-      "impressions": 0
-    },
-    {
-      "date": "2026-06-27",
-      "clicks": 0,
-      "impressions": 0
-    },
-    {
-      "date": "2026-06-28",
-      "clicks": 0,
-      "impressions": 0
-    },
-    {
-      "date": "2026-06-29",
-      "clicks": 0,
-      "impressions": 0
-    },
-    {
-      "date": "2026-06-30",
-      "clicks": 0,
-      "impressions": 0
-    },
-    {
-      "date": "2026-07-01",
-      "clicks": 0,
-      "impressions": 0
-    },
-    {
-      "date": "2026-07-02",
-      "clicks": 0,
-      "impressions": 7
-    },
-    {
-      "date": "2026-07-03",
-      "clicks": 0,
-      "impressions": 3
-    },
-    {
-      "date": "2026-07-04",
+      "date": "2026-12-05",
       "clicks": 0,
       "impressions": 1
     },
     {
-      "date": "2026-07-05",
+      "date": "2026-12-06",
       "clicks": 0,
-      "impressions": 3
+      "impressions": 0
     },
     {
-      "date": "2026-07-06",
+      "date": "2026-12-07",
       "clicks": 0,
-      "impressions": 6
+      "impressions": 1
     },
     {
-      "date": "2026-07-07",
+      "date": "2026-12-08",
       "clicks": 0,
-      "impressions": 3
+      "impressions": 1
     },
     {
-      "date": "2026-07-08",
-      "clicks": 1,
-      "impressions": 7
-    },
-    {
-      "date": "2026-07-09",
-      "clicks": 0,
-      "impressions": 6
-    },
-    {
-      "date": "2026-07-10",
-      "clicks": 0,
-      "impressions": 6
-    },
-    {
-      "date": "2026-07-11",
-      "clicks": 0,
-      "impressions": 4
-    },
-    {
-      "date": "2026-07-12",
+      "date": "2026-12-09",
       "clicks": 0,
       "impressions": 2
     },
     {
-      "date": "2026-07-13",
+      "date": "2026-12-10",
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "date": "2026-12-11",
       "clicks": 0,
       "impressions": 0
     },
     {
-      "date": "2026-07-14",
+      "date": "2026-12-12",
       "clicks": 0,
       "impressions": 0
     },
     {
-      "date": "2026-07-15",
+      "date": "2026-12-13",
+      "clicks": 0,
+      "impressions": 0
+    },
+    {
+      "date": "2026-12-14",
+      "clicks": 0,
+      "impressions": 0
+    },
+    {
+      "date": "2026-12-15",
+      "clicks": 0,
+      "impressions": 0
+    },
+    {
+      "date": "2026-12-16",
+      "clicks": 0,
+      "impressions": 0
+    },
+    {
+      "date": "2026-12-17",
+      "clicks": 0,
+      "impressions": 0
+    },
+    {
+      "date": "2026-12-18",
+      "clicks": 0,
+      "impressions": 0
+    },
+    {
+      "date": "2026-12-19",
+      "clicks": 0,
+      "impressions": 0
+    },
+    {
+      "date": "2026-12-20",
+      "clicks": 0,
+      "impressions": 0
+    },
+    {
+      "date": "2026-12-21",
+      "clicks": 0,
+      "impressions": 0
+    },
+    {
+      "date": "2026-12-22",
+      "clicks": 0,
+      "impressions": 0
+    },
+    {
+      "date": "2026-12-23",
+      "clicks": 0,
+      "impressions": 0
+    },
+    {
+      "date": "2026-12-24",
+      "clicks": 0,
+      "impressions": 0
+    },
+    {
+      "date": "2026-12-25",
+      "clicks": 0,
+      "impressions": 0
+    },
+    {
+      "date": "2026-12-26",
+      "clicks": 0,
+      "impressions": 0
+    },
+    {
+      "date": "2026-12-27",
+      "clicks": 0,
+      "impressions": 0
+    },
+    {
+      "date": "2026-12-28",
+      "clicks": 0,
+      "impressions": 0
+    },
+    {
+      "date": "2026-12-29",
+      "clicks": 0,
+      "impressions": 0
+    },
+    {
+      "date": "2026-12-30",
       "clicks": 0,
       "impressions": 0
     }
@@ -1428,20 +1461,20 @@
       "product": "blog",
       "weeks": [
         {
-          "weekStart": "2026-06-22",
+          "weekStart": "2026-12-07",
           "pageViews": 0
         },
         {
-          "weekStart": "2026-06-29",
-          "pageViews": 10
+          "weekStart": "2026-12-14",
+          "pageViews": 0
         },
         {
-          "weekStart": "2026-07-06",
-          "pageViews": 48
+          "weekStart": "2026-12-21",
+          "pageViews": 31
         },
         {
-          "weekStart": "2026-07-13",
-          "pageViews": 19
+          "weekStart": "2026-12-28",
+          "pageViews": 4
         }
       ]
     },
@@ -1449,57 +1482,47 @@
       "product": "site",
       "weeks": [
         {
-          "weekStart": "2026-06-22",
-          "pageViews": 12
+          "weekStart": "2026-12-07",
+          "pageViews": 2
         },
         {
-          "weekStart": "2026-06-29",
-          "pageViews": 21
+          "weekStart": "2026-12-14",
+          "pageViews": 4
         },
         {
-          "weekStart": "2026-07-06",
-          "pageViews": 90
+          "weekStart": "2026-12-21",
+          "pageViews": 47
         },
         {
-          "weekStart": "2026-07-13",
-          "pageViews": 22
+          "weekStart": "2026-12-28",
+          "pageViews": 20
         }
       ]
     }
   ],
   "allTime": {
-    "pageViews": 640,
-    "sessions": 321
+    "pageViews": 1444,
+    "sessions": 997
   },
   "trafficSources": [
     {
       "source": "(direct)",
       "medium": "(none)",
-      "sessions": 130
-    },
-    {
-      "source": "linkedin.com",
-      "medium": "referral",
-      "sessions": 10
-    },
-    {
-      "source": "google",
-      "medium": "organic",
-      "sessions": 5
-    },
-    {
-      "source": "news.ycombinator.com",
-      "medium": "referral",
-      "sessions": 3
+      "sessions": 103
     },
     {
       "source": "(not set)",
       "medium": "(not set)",
-      "sessions": 2
+      "sessions": 1
     },
     {
-      "source": "(data not available)",
-      "medium": "(data not available)",
+      "source": "hvyao.com",
+      "medium": "referral",
+      "sessions": 1
+    },
+    {
+      "source": "scriblihelp.com",
+      "medium": "referral",
       "sessions": 1
     },
     {
@@ -1509,35 +1532,10 @@
     }
   ],
   "organicSplit": {
-    "organic": 5,
-    "direct": 130,
-    "referral": 13,
-    "other": 3
+    "organic": 0,
+    "direct": 103,
+    "referral": 2,
+    "other": 1
   },
-  "topQueries": [
-    {
-      "query": "claude code ticket",
-      "clicks": 0,
-      "impressions": 1,
-      "position": 32
-    },
-    {
-      "query": "claude ticketmatic",
-      "clicks": 0,
-      "impressions": 3,
-      "position": 54.333333333333336
-    },
-    {
-      "query": "malicious (moderate confidence)",
-      "clicks": 0,
-      "impressions": 1,
-      "position": 47
-    },
-    {
-      "query": "malicious algorithm",
-      "clicks": 0,
-      "impressions": 1,
-      "position": 60
-    }
-  ]
+  "topQueries": []
 }
