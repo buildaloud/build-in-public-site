@@ -25,7 +25,7 @@ const posts = phase.posts.flatMap(({ slug }) => published.get(slug) ?? []);
     <p class="line">{phase.line}{phase.id === currentPhase && <strong> We are here.</strong>}</p>
     <PhaseState phase={phase} />
     {phase.link && <p class="more"><a href={phase.link.href}>{phase.link.label}</a></p>}
-    <div class="email"><SubscribeForm place="phase" label="Get my next post by email" /></div>
+    <div class="email"><SubscribeForm place="phase" /></div>
     <h2>Earlier posts in this phase</h2>
     <PostList posts={posts} />
   </div>

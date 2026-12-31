@@ -104,7 +104,7 @@ Use these descriptions for consistent image and video generation across platform
 - 5-15 minutes
 
 ### Newsletter / Substack
-- Weekly digest format — what happened, what's next, one lesson
+- At most one email a month, often one every three months: our numbers, what worked, what failed, and the best posts
 - More personal tone than the blog
 - Include links back to blog posts and videos
 - Brief — respects the reader's inbox

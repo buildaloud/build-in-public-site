@@ -51,9 +51,27 @@ describe('subscribe', () => {
     expect(mock).not.toHaveBeenCalled();
   });
 
-  it('saves only known tags', async () => {
-    const mock = buttondownReplies(new Response(JSON.stringify({ tags: ['web-signup'] })), new Response('{}'));
+  it('sends only known tags when it creates the subscriber', async () => {
+    const mock = buttondownReplies(new Response('{}', { status: 201 }));
     await onRequestPost({ request: post({ email: EMAIL, tags: ['int-numbers', 'made-up'] }), env: ENV });
-    expect(JSON.parse(mock.mock.calls[1][1].body)).toEqual({ tags: ['web-signup', 'int-numbers'] });
+    expect(mock).toHaveBeenCalledTimes(1);
+    expect(JSON.parse(mock.mock.calls[0][1].body).tags).toEqual(['web-signup', 'int-numbers']);
+  });
+
+  it('swaps the old topics for the new ones when someone signs up again', async () => {
+    const mock = buttondownReplies(
+      new Response('already subscribed', { status: 400 }),
+      new Response(JSON.stringify({ tags: ['web-signup', 'role-founder', 'int-numbers'] })),
+      new Response('{}'),
+    );
+    const res = await onRequestPost({ request: post({ email: EMAIL, tags: ['int-launches'] }), env: ENV });
+    expect(await res.json()).toEqual({ ok: true, created: false });
+    expect(JSON.parse(mock.mock.calls[2][1].body)).toEqual({ tags: ['web-signup', 'role-founder', 'int-launches'] });
+  });
+
+  it('fails when the new topics cannot be saved, so the backup form carries them', async () => {
+    buttondownReplies(new Response('already subscribed', { status: 400 }), new Response('', { status: 500 }));
+    const res = await onRequestPost({ request: post({ email: EMAIL, tags: ['int-launches'] }), env: ENV });
+    expect(res.status).toBe(502);
   });
 });

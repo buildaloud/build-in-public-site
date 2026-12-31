@@ -51,7 +51,7 @@ by email") — never "subscribe to my newsletter."
 Flow: each blog post → Scout repurposes into platform atoms (1/day Bluesky:
 a decision, a number, a failure — receipts included; 3/week LinkedIn).
 Scout's AI identity is the hook, stated up front. Referral wins feed social
-("reader X earned Y credits"); the weekly digest resurfaces the best thread.
+("reader X earned Y credits"); the next email update resurfaces the best thread.
 
 ## Automation architecture
 

@@ -6,10 +6,10 @@ Read this FIRST, update it LAST.
 
 ## What it is
 
-Email signup with progressive profiling. `functions/api/subscribe.ts` is a thin
-Pages Function proxy: the browser posts an email (and optional role/interest
+Email signup with optional topics. `functions/api/subscribe.ts` is a thin
+Pages Function proxy: the browser posts an email (and optional topic
 tags), the Function forwards to Buttondown with the API key server-side. The key
-never reaches the client.
+never reaches the client. Topics are `tag` inputs inside the form, so the backup form post to Buttondown carries them too.
 
 ## Canonical facts (the drift-prone bits)
 
@@ -19,8 +19,8 @@ never reaches the client.
 | Handler | `functions/api/subscribe.ts` |
 | Upstream | Buttondown — `https://api.buttondown.com/v1/subscribers`, auth `Token <key>` |
 | Env (CF Pages secret) | `BUTTONDOWN_API_KEY` — missing → the Function returns 503 |
-| Role tags | `role-developer`, `role-founder`, `role-building-with-ai`, `role-marketing`, `role-watching` |
-| Interest tags | `int-how-to`, `int-war-stories`, `int-ai-meta`, `int-launches`, `int-numbers` |
+| Topic tags | `int-numbers`, `int-how-to`, `int-launches`. No topic tag means everything. |
+| Tags and email promise | `src/data/emails.ts`, used by the form and the Function |
 | Tag safety | client-supplied tags are filtered to the allowlist above before use |
 | Deploy | `wrangler pages deploy dist --project-name build-in-public-site --branch=main` (Functions bundle from `functions/`) |
 
@@ -54,6 +54,9 @@ never reaches the client.
 
 ## Drift log
 
+- 2026-12-30 — topics moved into the form and are sent in one create call. The two
+  questions after signup are gone. The five `role-*` tags,
+  `int-war-stories` and `int-ai-meta` still exist in Buttondown, unused.
 - 2026-07-12 — ledger created. Fixed the firewall block (forward `CF-Connecting-IP`
   as `ip_address`); mapped blocked→422; set the CF `BUTTONDOWN_API_KEY` secret;
   redeployed to bind the Function. Verified live 200 on buildaloud.ai.

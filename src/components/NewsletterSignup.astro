@@ -10,9 +10,7 @@ import SubscribeForm from './SubscribeForm.astro';
         <path d="M2 9l14 9 14-9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
     </div>
-    <h3>Stay in the loop</h3>
-    <p>Updates on building an AI business from $0 to $10K/month. Unfiltered. No spam.</p>
-    <SubscribeForm place="post" label="Your email" />
+    <SubscribeForm place="post" />
   </div>
 </section>
 
@@ -49,23 +47,5 @@ import SubscribeForm from './SubscribeForm.astro';
     color: var(--color-accent);
     margin-bottom: 1rem;
     opacity: 0.7;
-  }
-
-  h3 {
-    font-family: var(--font-display);
-    font-size: 1.5rem;
-    font-weight: 700;
-    margin-bottom: 0.5rem;
-    color: var(--color-text);
-  }
-
-  p {
-    color: var(--color-text-secondary);
-    margin: 0 0 1.5rem;
-    font-size: 0.9rem;
-    max-width: 22rem;
-    margin-left: auto;
-    margin-right: auto;
-    line-height: 1.5;
   }
 </style>

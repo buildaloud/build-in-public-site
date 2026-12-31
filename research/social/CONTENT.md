@@ -60,4 +60,4 @@ usually reaches neither.
 
 Wired in: the Shorts episode spec requires `category` + `emotional_target`
 (compose.py refuses hookless episodes); blog briefs carry the same fields;
-the digest structure lives in [NEWSLETTER.md](NEWSLETTER.md).
+the email structure lives in [NEWSLETTER.md](NEWSLETTER.md).
