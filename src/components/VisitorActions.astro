@@ -1,12 +1,13 @@
 ---
 import type { VisitorActions } from '../../scripts/stats/visitor-actions';
+import { visitors } from '../data/visitors';
 import rawStats from '../data/stats.json';
 
 const { visitorActions, buttondown } = rawStats as unknown as {
   visitorActions?: Partial<VisitorActions>;
   buttondown?: { unconfirmed?: number };
 };
-const { guesses, signups } = visitorActions ?? {};
+const { guesses, who, signups } = visitorActions ?? {};
 const rows = guesses && signups
   ? [
       ['First dollar guesses', Object.values(guesses).reduce((sum, n) => sum + n, 0)],
@@ -16,19 +17,22 @@ const rows = guesses && signups
       ['Have not confirmed yet', buttondown?.unconfirmed ?? 'n/a'],
     ]
   : [];
+const answers = who ? visitors.map((v) => [v.label, who[v.id] ?? 0]) : [];
 ---
 
 {rows.length > 0 && (
   <section class="actions">
     <h2>What visitors did</h2>
     <dl>{rows.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+    {answers.length > 0 && <h2>Who stopped by</h2>}
+    {answers.length > 0 && <dl>{answers.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>}
   </section>
 )}
 
 <style>
   .actions { margin-bottom: 2.5rem; }
   h2 { font-size: 1.35rem; margin-bottom: 0.6rem; }
-  dl { max-width: 32rem; }
+  dl { max-width: 32rem; margin-bottom: 1.5rem; }
   div { display: flex; justify-content: space-between; padding: 0.5rem 0; border-top: 1px solid var(--color-border); }
   dd { font-weight: 700; }
 </style>

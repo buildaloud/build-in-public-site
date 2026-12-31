@@ -1,5 +1,6 @@
 ---
 import SubscribeForm from './SubscribeForm.astro';
+import WhoAreYou from './WhoAreYou.astro';
 import { guessLine } from '../lib/guess';
 import type { GuessQuestion } from '../data/guesses';
 
@@ -17,12 +18,15 @@ const count = guess.options.length;
   <svg viewBox="0 0 500 68" preserveAspectRatio="none" aria-hidden="true"><path d={guessLine(null, count)}></path></svg>
   <div class="options" role="group" aria-label="Tap your guess">
     {guess.options.map((o, i) => (
-      <button type="button" aria-pressed="false" data-id={o.id} data-reply={o.reply} data-line={guessLine(o.happens ? i : null, count)}>{o.label}</button>
+      <button type="button" aria-pressed="false" data-id={o.id} data-reply={o.reply} data-pitch={o.pitch} data-line={guessLine(o.happens ? i : null, count)}>{o.label}</button>
     ))}
   </div>
   <p class="reply" aria-live="polite">Tap your guess.</p>
   <div class="email" hidden>
-    <SubscribeForm place="guess" lead="See if you guessed right. Get email updates with" />
+    <WhoAreYou form="signup-guess" />
+    <SubscribeForm place="guess">
+      <p slot="after" data-next hidden>Read while you wait: <a></a></p>
+    </SubscribeForm>
   </div>
 </section>
 
@@ -33,12 +37,14 @@ const count = guess.options.length;
     const buttons = [...root.querySelectorAll<HTMLButtonElement>('.options button')];
     const line = root.querySelector('path')!;
     const reply = root.querySelector('.reply')!;
+    const pitch = root.querySelector('[data-lead]')!;
     const email = root.querySelector<HTMLElement>('.email')!;
     const choose = (picked: HTMLButtonElement) => {
       if (picked.getAttribute('aria-pressed') === 'true') return;
       for (const b of buttons) b.setAttribute('aria-pressed', String(b === picked));
       line.setAttribute('d', picked.dataset.line!);
       reply.textContent = picked.dataset.reply!;
+      pitch.textContent = picked.dataset.pitch!;
       email.hidden = false;
       if (!root.classList.contains('picked')) track(`guess_${root.dataset.guess}_${picked.dataset.id}`);
       root.classList.add('picked');
@@ -61,7 +67,8 @@ const count = guess.options.length;
   .options button[aria-pressed='true'] { color: var(--color-bg); background: var(--color-accent); border-color: var(--color-accent); }
   .options button:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
   .reply { margin-top: 0.8rem; font-weight: 600; font-size: 1.1rem; line-height: 1.35; }
-  .email { margin-top: 0.8rem; }
+  .email { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; margin-top: 0.8rem; }
+  .email[hidden] { display: none; }
   @media (max-width: 640px) {
     .intro { margin-bottom: 0.7rem; }
     svg { height: 2.6rem; }

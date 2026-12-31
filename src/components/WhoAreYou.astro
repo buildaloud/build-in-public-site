@@ -1,0 +1,67 @@
+---
+import { visitors } from '../data/visitors';
+
+interface Props {
+  form: string;
+}
+const { form } = Astro.props;
+---
+
+<div class="who" data-who>
+  <p id="who-question">And who are you?</p>
+  <div class="answers" role="group" aria-labelledby="who-question">
+    {visitors.map((v) => (
+      <button type="button" aria-pressed="false" data-id={v.id}>{v.label}</button>
+    ))}
+  </div>
+  <div aria-live="polite">
+    {visitors.map((v) => (
+      <p class="reply" data-for={v.id} hidden>{v.reply} {v.role && <span>Saved with your email if you sign up.</span>}</p>
+    ))}
+  </div>
+  <input type="hidden" name="tag" form={form} disabled />
+</div>
+
+<script>
+  import { visitors, type Visitor } from '../data/visitors';
+  import { suggestTopics } from '../lib/topics';
+  import { track } from '../lib/track';
+
+  function saveAnswer(root: HTMLElement, answer: Visitor) {
+    const input = root.querySelector('input')!;
+    input.value = answer.role ?? '';
+    input.disabled = !answer.role;
+    if (input.form) suggestTopics(input.form, answer.topics);
+  }
+
+  function showNext(root: HTMLElement, { label, href }: Visitor['link']) {
+    const next = root.parentElement!.querySelector<HTMLElement>('[data-next]')!;
+    Object.assign(next.querySelector('a')!, { textContent: label, href });
+    next.hidden = false;
+  }
+
+  function choose(root: HTMLElement, answer: Visitor) {
+    if (!root.querySelector('[aria-pressed="true"]')) track(`who_${answer.id}`);
+    for (const b of root.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.id === answer.id));
+    for (const r of root.querySelectorAll<HTMLElement>('.reply')) r.hidden = r.dataset.for !== answer.id;
+    saveAnswer(root, answer);
+    showNext(root, answer.link);
+  }
+
+  const root = document.querySelector<HTMLElement>('[data-who]');
+  for (const answer of root ? visitors : []) {
+    root!.querySelector(`[data-id="${answer.id}"]`)!.addEventListener('click', () => choose(root!, answer));
+  }
+</script>
+
+<style>
+  .who > p { font-weight: 600; line-height: 1.35; margin-bottom: 0.5rem; }
+  .answers { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  button { flex: 1 1 auto; min-height: 2.75rem; padding: 0.3rem 0.7rem; font: inherit; font-size: 0.95rem; line-height: 1.2; color: var(--color-text); background: var(--color-surface); border: 1px solid var(--color-border-hover); border-radius: 0.4rem; cursor: pointer; }
+  button:hover { border-color: var(--color-accent); }
+  button[aria-pressed='true'] { color: var(--color-bg); background: var(--color-accent); border-color: var(--color-accent); }
+  button:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+  @media (max-width: 640px) { button { padding: 0.3rem 0.5rem; } }
+  .reply { margin-top: 0.6rem; line-height: 1.45; }
+  .reply span { font-size: 0.95rem; color: var(--color-text-secondary); }
+</style>

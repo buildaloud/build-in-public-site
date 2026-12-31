@@ -3,13 +3,13 @@ import { emails, topics } from '../data/emails';
 
 interface Props {
   place: 'guess' | 'side' | 'post' | 'phase';
-  lead?: string;
 }
-const { place, lead = 'Email updates:' } = Astro.props;
+const { place } = Astro.props;
 const id = `email-${place}`;
 ---
 
 <form
+  id={`signup-${place}`}
   class="subscribe"
   data-subscribe
   data-place={place}
@@ -17,24 +17,26 @@ const id = `email-${place}`;
   method="POST"
   target="_blank"
 >
-  <label for={id}>{lead} {emails.holds}</label>
+  <label for={id}><span data-lead>Email updates</span> <span class="holds">{emails.holds}</span></label>
   <div class="row">
     <input id={id} type="email" name="email" placeholder="you@example.com" required autocomplete="email" aria-describedby={`${id}-often`} />
-    <button type="submit">Get updates</button>
+    <button type="submit">Keep me posted</button>
   </div>
   <p id={`${id}-often`}>{emails.howOften}</p>
   <details class="topics">
     <summary>Topics: <span data-picked>everything</span></summary>
-    <fieldset>
-      <legend>Tell us what you want inside. Leave all three blank for everything.</legend>
+    <fieldset aria-label="Topics">
+      <label><input type="checkbox" data-everything checked /><span>everything</span></label>
       {topics.map((t) => (
-        <label><input type="checkbox" name="tag" value={t.tag} />{t.label}</label>
+        <label><input type="checkbox" name="tag" value={t.tag} /><span>{t.label}</span></label>
       ))}
     </fieldset>
-    <p>Want every post as it comes out? Use <a href="/rss.xml">the RSS feed</a>.</p>
   </details>
 </form>
-<p class="done" tabindex="-1" hidden>{emails.confirm} {emails.howOften}</p>
+<div class="done" tabindex="-1" hidden>
+  <p>{emails.confirm} {emails.howOften}</p>
+  <slot name="after" />
+</div>
 
 <script>
   import { wireSubscribeForms } from '../lib/subscribe-flow';
@@ -43,20 +45,26 @@ const id = `email-${place}`;
 
 <style>
   .subscribe { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; text-align: left; }
-  .subscribe > label { font-weight: 600; line-height: 1.35; }
+  .subscribe > label { font-size: 1.1rem; font-weight: 600; line-height: 1.35; }
+  .holds { display: block; margin-top: 0.2rem; font-size: 0.95rem; font-weight: 400; }
   .row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .row input, button { height: 2.75rem; border-radius: 0.4rem; font: inherit; }
-  .row input { flex: 1 1 9rem; min-width: 0; padding: 0 0.8rem; font-size: 1rem; color: var(--color-text); background: var(--color-bg); border: 1px solid var(--color-border-hover); }
-  button { padding: 0 1.2rem; font-weight: 700; color: var(--color-bg); background: var(--color-accent); border: 0; cursor: pointer; }
+  .row input { flex: 999 1 11rem; min-width: 0; padding: 0 0.8rem; font-size: 1rem; color: var(--color-text); background: var(--color-bg); border: 1px solid var(--color-border-hover); }
+  button { flex: 1 0 auto; padding: 0 1rem; font-weight: 700; color: var(--color-bg); background: var(--color-accent); border: 0; cursor: pointer; }
   .row input:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
   p { font-size: 0.95rem; line-height: 1.45; }
-  .topics p { color: var(--color-text-secondary); }
-  summary { padding: 0.7rem 0; line-height: 1.45; cursor: pointer; }
-  summary span { font-weight: 600; }
-  fieldset { border: 0; }
-  legend { font-size: 0.95rem; line-height: 1.45; color: var(--color-text-secondary); }
-  .topics label { display: flex; align-items: center; gap: 0.7rem; min-height: 2.75rem; cursor: pointer; }
-  .topics input { flex: none; color-scheme: dark; width: 1.25rem; height: 1.25rem; accent-color: var(--color-accent); }
-  .done { font-size: 1rem; }
+  summary { padding: 0.7rem 0; font-size: 0.95rem; line-height: 1.45; color: var(--color-text-secondary); cursor: pointer; }
+  summary span { color: var(--color-text); }
+  [open] summary span { display: none; }
+  fieldset { display: flex; flex-wrap: wrap; gap: 0.4rem; border: 0; }
+  .topics label { position: relative; flex: 1 1 auto; display: grid; place-items: center; min-height: 2.75rem; padding: 0.3rem 0.7rem; font-size: 0.95rem; line-height: 1.2; background: var(--color-surface); border: 1px solid var(--color-border-hover); border-radius: 0.4rem; cursor: pointer; }
+  .topics label span { display: inline-block; }
+  .topics label span::first-letter { text-transform: uppercase; }
+  .topics label:hover { border-color: var(--color-accent); }
+  .topics label:has(:checked) { color: var(--color-accent); background: var(--color-accent-dim); border-color: var(--color-accent); }
+  .topics label:has(:focus-visible) { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+  .topics input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .done { display: grid; gap: 0.6rem; }
+  .done[hidden] { display: none; }
   .done:focus { outline: none; }
 </style>

@@ -30,7 +30,7 @@ describe('subscribe', () => {
   });
 
   it('accepts someone already on the list', async () => {
-    buttondownReplies(new Response('already subscribed', { status: 400 }));
+    buttondownReplies(new Response('already subscribed', { status: 400 }), new Response(JSON.stringify({ type: 'regular' })));
     const res = await onRequestPost({ request: post({ email: EMAIL }), env: ENV });
     expect(await res.json()).toEqual({ ok: true, created: false });
   });
@@ -53,9 +53,9 @@ describe('subscribe', () => {
 
   it('sends only known tags when it creates the subscriber', async () => {
     const mock = buttondownReplies(new Response('{}', { status: 201 }));
-    await onRequestPost({ request: post({ email: EMAIL, tags: ['int-numbers', 'made-up'] }), env: ENV });
+    await onRequestPost({ request: post({ email: EMAIL, tags: ['role-founder', 'int-numbers', 'made-up'] }), env: ENV });
     expect(mock).toHaveBeenCalledTimes(1);
-    expect(JSON.parse(mock.mock.calls[0][1].body).tags).toEqual(['web-signup', 'int-numbers']);
+    expect(JSON.parse(mock.mock.calls[0][1].body).tags).toEqual(['web-signup', 'role-founder', 'int-numbers']);
   });
 
   it('swaps the old topics for the new ones when someone signs up again', async () => {
@@ -67,6 +67,20 @@ describe('subscribe', () => {
     const res = await onRequestPost({ request: post({ email: EMAIL, tags: ['int-launches'] }), env: ENV });
     expect(await res.json()).toEqual({ ok: true, created: false });
     expect(JSON.parse(mock.mock.calls[2][1].body)).toEqual({ tags: ['web-signup', 'role-founder', 'int-launches'] });
+  });
+
+  it('sends a new confirmation email to someone who had unsubscribed', async () => {
+    const mock = buttondownReplies(
+      new Response('already subscribed', { status: 400 }),
+      new Response(JSON.stringify({ type: 'unsubscribed', tags: ['web-signup'] })),
+      new Response('{}', { status: 201 }),
+    );
+    const res = await onRequestPost({ request: post({ email: EMAIL }), env: ENV });
+    expect(await res.json()).toEqual({ ok: true, created: false });
+    const [, request] = mock.mock.calls[2];
+    expect(request.method).toBe('POST');
+    expect(request.headers['X-Buttondown-Collision-Behavior']).toBe('add');
+    expect(JSON.parse(request.body)).toEqual({ email_address: EMAIL, tags: ['web-signup'], ip_address: '1.2.3.4', type: 'unactivated' });
   });
 
   it('fails when the new topics cannot be saved, so the backup form carries them', async () => {

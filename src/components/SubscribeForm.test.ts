@@ -13,9 +13,11 @@ describe('SubscribeForm', () => {
     expect(html.split(emails.howOften)).toHaveLength(3);
   });
 
-  it('posts topics as Buttondown tags, all unticked', async () => {
+  it('posts topics as Buttondown tags, with everything as the default', async () => {
     const html = await render({ place: 'side' });
-    const boxes = html.match(/<input type="checkbox"[^>]*>/g) ?? [];
+    const [everything, ...boxes] = html.match(/<input type="checkbox"[^>]*>/g) ?? [];
+    expect(everything).toContain('checked');
+    expect(everything).not.toContain('name=');
     expect(boxes).toHaveLength(topics.length);
     for (const [i, { tag }] of topics.entries()) {
       expect(boxes[i]).toContain('name="tag"');

@@ -6,10 +6,11 @@ Read this FIRST, update it LAST.
 
 ## What it is
 
-Email signup with optional topics. `functions/api/subscribe.ts` is a thin
-Pages Function proxy: the browser posts an email (and optional topic
+Email signup with progressive profiling. `functions/api/subscribe.ts` is a thin
+Pages Function proxy: the browser posts an email (and optional role/interest
 tags), the Function forwards to Buttondown with the API key server-side. The key
-never reaches the client. Topics are `tag` inputs inside the form, so the backup form post to Buttondown carries them too.
+never reaches the client. Topics and the "And who are you?" answer are `tag` inputs
+inside the form, so the backup form post to Buttondown carries them too.
 
 ## Canonical facts (the drift-prone bits)
 
@@ -19,6 +20,7 @@ never reaches the client. Topics are `tag` inputs inside the form, so the backup
 | Handler | `functions/api/subscribe.ts` |
 | Upstream | Buttondown — `https://api.buttondown.com/v1/subscribers`, auth `Token <key>` |
 | Env (CF Pages secret) | `BUTTONDOWN_API_KEY` — missing → the Function returns 503 |
+| Role tags | `role-founder`, `role-building-with-ai`, `role-watching` |
 | Topic tags | `int-numbers`, `int-how-to`, `int-launches`. No topic tag means everything. |
 | Tags and email promise | `src/data/emails.ts`, used by the form and the Function |
 | Tag safety | client-supplied tags are filtered to the allowlist above before use |
@@ -55,8 +57,12 @@ never reaches the client. Topics are `tag` inputs inside the form, so the backup
 ## Drift log
 
 - 2026-12-30 — topics moved into the form and are sent in one create call. The two
-  questions after signup are gone. The five `role-*` tags,
+  questions after signup are gone. `role-developer`, `role-marketing`,
   `int-war-stories` and `int-ai-meta` still exist in Buttondown, unused.
 - 2026-07-12 — ledger created. Fixed the firewall block (forward `CF-Connecting-IP`
   as `ip_address`); mapped blocked→422; set the CF `BUTTONDOWN_API_KEY` secret;
   redeployed to bind the Function. Verified live 200 on buildaloud.ai.
+- 2026-12-30 — tested live with a real signup: 200, confirmation email in seconds,
+  topic tag saved. Someone who had unsubscribed got no email, so the Function now
+  posts them again with `type: unactivated`, which Buttondown's docs say sends a
+  new confirmation. That last step is not yet tested live.
