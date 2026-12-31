@@ -1,0 +1,175 @@
+{
+  "generatedAt": "2026-07-15T01:02:19.609Z",
+  "ga4": {
+    "available": true,
+    "window": {
+      "startDate": "28daysAgo",
+      "endDate": "today"
+    },
+    "metrics": {
+      "sessions": 151,
+      "totalUsers": 83,
+      "activeUsers": 82,
+      "screenPageViews": 230,
+      "engagementRate": 0.2781456953642384,
+      "averageSessionDuration": 95.55457135099337
+    }
+  },
+  "searchConsole": {
+    "available": true,
+    "window": {
+      "startDate": "2026-06-17",
+      "endDate": "2026-07-15"
+    },
+    "clicks": 1,
+    "impressions": 48,
+    "ctr": 0.020833333333333332,
+    "position": 24.229166666666668
+  },
+  "buttondown": {
+    "available": true,
+    "subscribers": 2
+  },
+  "dailySite": [
+    {
+      "date": "2026-06-18",
+      "pageViews": 1,
+      "sessions": 1
+    },
+    {
+      "date": "2026-06-19",
+      "pageViews": 0,
+      "sessions": 0
+    },
+    {
+      "date": "2026-06-20",
+      "pageViews": 3,
+      "sessions": 3
+    },
+    {
+      "date": "2026-06-21",
+      "pageViews": 0,
+      "sessions": 0
+    },
+    {
+      "date": "2026-06-22",
+      "pageViews": 8,
+      "sessions": 2
+    },
+    {
+      "date": "2026-06-23",
+      "pageViews": 1,
+      "sessions": 2
+    },
+    {
+      "date": "2026-06-24",
+      "pageViews": 0,
+      "sessions": 0
+    },
+    {
+      "date": "2026-06-25",
+      "pageViews": 0,
+      "sessions": 0
+    },
+    {
+      "date": "2026-06-26",
+      "pageViews": 0,
+      "sessions": 0
+    },
+    {
+      "date": "2026-06-27",
+      "pageViews": 3,
+      "sessions": 3
+    },
+    {
+      "date": "2026-06-28",
+      "pageViews": 0,
+      "sessions": 0
+    },
+    {
+      "date": "2026-06-29",
+      "pageViews": 2,
+      "sessions": 3
+    },
+    {
+      "date": "2026-06-30",
+      "pageViews": 2,
+      "sessions": 1
+    },
+    {
+      "date": "2026-07-01",
+      "pageViews": 14,
+      "sessions": 9
+    },
+    {
+      "date": "2026-07-02",
+      "pageViews": 5,
+      "sessions": 6
+    },
+    {
+      "date": "2026-07-03",
+      "pageViews": 0,
+      "sessions": 0
+    },
+    {
+      "date": "2026-07-04",
+      "pageViews": 8,
+      "sessions": 8
+    },
+    {
+      "date": "2026-07-05",
+      "pageViews": 0,
+      "sessions": 0
+    },
+    {
+      "date": "2026-07-06",
+      "pageViews": 2,
+      "sessions": 2
+    },
+    {
+      "date": "2026-07-07",
+      "pageViews": 1,
+      "sessions": 1
+    },
+    {
+      "date": "2026-07-08",
+      "pageViews": 24,
+      "sessions": 14
+    },
+    {
+      "date": "2026-07-09",
+      "pageViews": 12,
+      "sessions": 5
+    },
+    {
+      "date": "2026-07-10",
+      "pageViews": 8,
+      "sessions": 4
+    },
+    {
+      "date": "2026-07-11",
+      "pageViews": 29,
+      "sessions": 23
+    },
+    {
+      "date": "2026-07-12",
+      "pageViews": 62,
+      "sessions": 26
+    },
+    {
+      "date": "2026-07-13",
+      "pageViews": 30,
+      "sessions": 22
+    },
+    {
+      "date": "2026-07-14",
+      "pageViews": 11,
+      "sessions": 12
+    },
+    {
+      "date": "2026-07-15",
+      "pageViews": 0,
+      "sessions": 0
+    }
+  ]
+}

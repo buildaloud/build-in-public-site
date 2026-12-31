@@ -11,7 +11,7 @@ const contactEmail = 'chad@chadfurman.com';
 >
   <article class="legal">
     <header class="legal-header">
-      <span class="page-label">// privacy</span>
+      <span class="page-label">Privacy</span>
       <h1>Privacy Policy</h1>
       <p class="effective">Effective {effectiveDate}</p>
     </header>
@@ -31,7 +31,8 @@ const contactEmail = 'chad@chadfurman.com';
         <strong>Usage &amp; device data.</strong> When you visit, we automatically receive
         standard technical data (browser type, device, pages viewed, and an IP address from
         which approximate location may be derived). This blog uses Google Analytics for
-        aggregate usage statistics.
+        aggregate usage statistics, including which guess you tap on the homepage and whether
+        an email signup went through. Your email address is never sent to Google Analytics.
       </li>
       <li>
         <strong>Account information (game).</strong> If you sign in to the Tower Defense
@@ -152,10 +153,9 @@ const contactEmail = 'chad@chadfurman.com';
   }
 
   .page-label {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+
     color: var(--color-accent);
     opacity: 0.8;
   }
@@ -166,7 +166,7 @@ const contactEmail = 'chad@chadfurman.com';
   }
 
   .effective {
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: 0.8rem;
     color: var(--color-muted);
     margin: 0;

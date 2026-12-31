@@ -1,4 +1,5 @@
 ---
+import { phaseOf } from '../utils/phases';
 import BaseLayout from './BaseLayout.astro';
 import LocalTime from '../components/LocalTime.astro';
 import PostStats from '../components/PostStats.astro';
@@ -31,6 +32,7 @@ interface Props {
 }
 
 const { title, description, pubDate, author, slug, tags, heroImage, heroImageAlt, summary, targetKeyword, secondaryKeywords, searchIntent, audience, prevPost, nextPost } = Astro.props;
+const phase = phaseOf(slug);
 
 const stat = getPostStats(slug);
 const asOf = getStatsAsOf();
@@ -65,6 +67,7 @@ const jsonLd = {
         <span class="meta-dot" aria-hidden="true"></span>
         <span class="author">{author}</span>
       </div>
+      {phase && <p class="part">Phase: <a href={`/phases/${phase.id}/`}>{phase.name}</a></p>}
       {tags && tags.length > 0 && (
         <div class="tags">
           {tags.map((tag) => (
@@ -91,12 +94,15 @@ const jsonLd = {
         <p class="ai-summary-get"><span class="ai-summary-get-label">why read on</span>{summary.whatYouGet}</p>
       </aside>
     )}
+    <div class="content">
+      <slot />
+    </div>
     <aside class="post-stats-panel" aria-label="Post telemetry">
-      <div class="post-stats-panel-label">// telemetry</div>
+      <div class="post-stats-panel-label">Telemetry</div>
       <PostStats stat={stat} variant="full" />
       {targetKeyword && (
         <div class="targeting">
-          <div class="targeting-label">// targeting</div>
+          <div class="targeting-label">Targeting</div>
           <dl class="targeting-list">
             <div><dt>target</dt><dd>&ldquo;{targetKeyword}&rdquo;</dd></div>
             {searchIntent && <div><dt>intent</dt><dd>{searchIntent}</dd></div>}
@@ -111,12 +117,9 @@ const jsonLd = {
         as of {formatDateShort(asOf.date)}{asOf.stale ? ' — stats may be stale' : ''}
       </p>
     </aside>
-    <div class="content">
-      <slot />
-    </div>
     <section class="comments" id="comments">
       <div class="comments-header">
-        <span class="comments-label">// comments</span>
+        <span class="comments-label">Comments</span>
       </div>
       <script
         src="https://giscus.app/client.js"
@@ -197,8 +200,8 @@ const jsonLd = {
   }
 
   .back-link {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
     color: var(--color-muted);
     text-decoration: none;
     display: inline-flex;
@@ -215,7 +218,7 @@ const jsonLd = {
     font-family: var(--font-display);
     font-size: clamp(2rem, 5vw, 2.8rem);
     line-height: 1.15;
-    font-weight: 400;
+    font-weight: 700;
     margin-bottom: 0.75rem;
     color: var(--color-text);
     letter-spacing: -0.02em;
@@ -226,8 +229,8 @@ const jsonLd = {
     align-items: center;
     gap: 0.6rem;
     color: var(--color-muted);
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
     margin-bottom: 0.75rem;
   }
 
@@ -236,6 +239,11 @@ const jsonLd = {
     height: 3px;
     border-radius: 50%;
     background: var(--color-border-hover);
+  }
+
+  .part {
+    margin-top: 0.6rem;
+    color: var(--color-text-secondary);
   }
 
   .tags {
@@ -248,8 +256,8 @@ const jsonLd = {
   }
 
   .tag {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
     color: var(--color-accent);
     opacity: 0.7;
   }
@@ -286,10 +294,9 @@ const jsonLd = {
     display: flex;
     align-items: center;
     gap: 0.45rem;
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+
     color: var(--color-accent);
     margin-bottom: 0.6rem;
   }
@@ -350,10 +357,9 @@ const jsonLd = {
 
   .ai-summary-get-label {
     display: inline-block;
-    font-family: var(--font-mono);
-    font-size: 0.62rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+
     color: var(--color-accent);
     margin-right: 0.55rem;
     opacity: 0.85;
@@ -370,8 +376,8 @@ const jsonLd = {
   }
 
   .post-stats-panel-label {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
     color: var(--color-muted);
     margin-bottom: 0.9rem;
   }
@@ -384,8 +390,8 @@ const jsonLd = {
   }
 
   .targeting-label {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
     color: var(--color-muted);
     margin-bottom: 0.7rem;
   }
@@ -398,17 +404,16 @@ const jsonLd = {
   }
 
   .targeting-list dt {
-    font-family: var(--font-mono);
-    font-size: 0.58rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+
     color: var(--color-muted);
     margin-bottom: 0.15rem;
   }
 
   .targeting-list dd {
     margin: 0;
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: 0.82rem;
     color: var(--color-text);
   }
@@ -418,8 +423,8 @@ const jsonLd = {
 
   .post-stats-panel-asof {
     margin: 0.85rem 0 0;
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
     color: var(--color-muted);
     opacity: 0.7;
   }
@@ -438,7 +443,7 @@ const jsonLd = {
   .content :global(h2) {
     font-family: var(--font-display);
     font-size: 1.6rem;
-    font-weight: 400;
+    font-weight: 700;
     margin-top: 2.5rem;
     margin-bottom: 0.75rem;
     color: var(--color-text);
@@ -448,7 +453,7 @@ const jsonLd = {
   .content :global(h3) {
     font-family: var(--font-display);
     font-size: 1.25rem;
-    font-weight: 400;
+    font-weight: 700;
     margin-top: 2rem;
     margin-bottom: 0.5rem;
     color: var(--color-text);
@@ -483,13 +488,13 @@ const jsonLd = {
     border-radius: 0.5rem;
     overflow-x: auto;
     margin-bottom: 1.4rem;
-    font-family: var(--font-mono);
+    font-family: var(--font-code);
     font-size: 0.85rem;
     line-height: 1.6;
   }
 
   .content :global(code) {
-    font-family: var(--font-mono);
+    font-family: var(--font-code);
     font-size: 0.88em;
   }
 
@@ -548,10 +553,10 @@ const jsonLd = {
   }
 
   .comments-label {
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: 0.8rem;
     color: var(--color-muted);
-    letter-spacing: 0.02em;
+
   }
 
   /* Post footer */
@@ -608,10 +613,9 @@ const jsonLd = {
   }
 
   .post-nav-label {
-    font-family: var(--font-mono);
-    font-size: 0.65rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+
     color: var(--color-muted);
   }
 
@@ -626,8 +630,8 @@ const jsonLd = {
   }
 
   .back-home {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
     color: var(--color-muted);
     text-decoration: none;
     display: inline-flex;
@@ -638,5 +642,12 @@ const jsonLd = {
 
   .back-home:hover {
     color: var(--color-accent);
+  }
+
+  @media (max-width: 640px) {
+    .post-meta-top { margin-bottom: 0.75rem; }
+    .back-link { min-height: 2.75rem; }
+    .tags { margin-bottom: 1.5rem; padding-bottom: 1.5rem; }
+    .post-hero, .ai-summary { margin-bottom: 1.5rem; }
   }
 </style>

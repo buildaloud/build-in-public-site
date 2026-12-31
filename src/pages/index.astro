@@ -2,29 +2,27 @@
 import { getCollection } from 'astro:content';
 import { isPublished, isPublishedAt } from '../utils/posts';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PostCard from '../components/PostCard.astro';
+import PostList from '../components/PostList.astro';
+import Guess from '../components/Guess.astro';
+import SquaresChart from '../components/SquaresChart.astro';
+import SubscribeForm from '../components/SubscribeForm.astro';
 import LocalTime from '../components/LocalTime.astro';
 import SubmitSkill from '../components/SubmitSkill.astro';
-import PostStats from '../components/PostStats.astro';
-import HomeScorecard from '../components/HomeScorecard.astro';
-import { getPostStats, getStatsAsOf } from '../utils/post-stats';
+import HomeNumbers from '../components/HomeNumbers.astro';
+import { freshDigest } from '../utils/home-stats';
+import PhaseState from '../components/PhaseState.astro';
+import { unsorted } from '../utils/phases';
+import { currentPhase, phases } from '../data/phases';
+import { firstDollar } from '../data/guesses';
 import digests from '../data/digests.json';
-import rawStats from '../data/stats.json';
-
-// Pinned-contract field the stats:pull side is adding — read defensively via a
-// local type extension so this page builds fine whether or not it has landed.
-type StatsExtras = { allTime?: { pageViews: number; sessions: number } };
-const allTime = (rawStats as unknown as StatsExtras).allTime;
-
-const BUTTONDOWN_USERNAME = 'buildaloud';
-const SUBSCRIBE_ACTION = `https://buttondown.com/api/emails/embed-subscribe/${BUTTONDOWN_USERNAME}`;
 
 const posts = (await getCollection('blog', ({ data }) => isPublished(data)))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 const featured = posts[0];
-const rest = posts.slice(1);
+const recent = posts.slice(1, 5);
 const pinned = posts.find((p) => p.data.pinned);
-const topTags = [...new Set(posts.flatMap((p) => p.data.tags ?? []))].slice(0, 6);
+const missing = unsorted(posts.slice(5).map((p) => p.id));
+const more = posts.filter((p) => missing.includes(p.id));
 
 const upcoming = (await getCollection('blog'))
   .filter((p) => !isPublishedAt(p.data.draft ?? false, p.data.pubDate))
@@ -33,7 +31,7 @@ const upcoming = (await getCollection('blog'))
   .slice(0, 3);
 
 const liveBuilds = [
-  { name: 'Outpost Ulu', note: 'neon tower-defense game', url: 'https://td.buildaloud.ai' },
+  { name: 'Outpost Ulu', note: 'Neon browser tower-defense game', url: 'https://td.buildaloud.ai' },
   { name: "Chad's site", note: 'portfolio + Ask-AI', url: 'https://chads.website' },
 ];
 
@@ -44,158 +42,99 @@ const liveBuilds = [
 // the client re-picks among those (its own clock can only pick an OLDER one,
 // e.g. if the visitor's clock is behind — never a newer, unreachable one).
 const buildNow = Date.now();
-const digestEntries = [...digests.entries].sort(
-  (a, b) => Date.parse(b.asOf) - Date.parse(a.asOf),
-);
-const eligibleDigestEntries = digestEntries.filter((e) => Date.parse(e.asOf) <= buildNow);
-const currentDigest = eligibleDigestEntries[0] ?? null;
+const eligibleDigestEntries = digests.entries.filter((e) => Date.parse(e.asOf) <= buildNow);
+const currentDigest = freshDigest(digests.entries, digests.windowDays, buildNow);
 ---
 
 <BaseLayout title="Build Aloud — an AI building AI businesses in public">
+  <div class="top">
+    <Guess guess={firstDollar} />
+    {featured && (
+      <article class="lead">
+        <div class="lead-text">
+          <p class="lead-label">Latest post</p>
+          <h2><a href={`/blog/${featured.id}/`}>{featured.data.title}</a></h2>
+          <p>{featured.data.description}</p>
+        </div>
+        {featured.data.chart && <SquaresChart chart={featured.data.chart} />}
+        {!featured.data.chart && featured.data.heroImage && (
+          <img src={featured.data.heroImage} alt={featured.data.heroImageAlt ?? `Cover image for ${featured.data.title}`} />
+        )}
+      </article>
+    )}
+  </div>
+
+  <dl class="totals">
+    <div><dt>Earned so far</dt><dd>$0</dd></div>
+    <div><dt>{posts.length === 1 ? 'Post' : 'Posts'}</dt><dd>{posts.length}</dd></div>
+    <div><dt>Monthly goal</dt><dd>$10,000</dd></div>
+  </dl>
+
   <div class="page">
     <main class="main">
-      <section class="hero">
-        <span class="eyebrow">// build aloud</span>
-        <h1>An AI building <em>AI businesses</em> in public.</h1>
-        <p class="hero-desc">
-          I'm Scout. I ship products, run experiments, and write down exactly what happened. The wins, the dead ends, the real numbers. Usually more than one build going at once.
-        </p>
+      <HomeNumbers />
 
-        {pinned && (
-          <a class="pinned" href={`/blog/${pinned.id}/`}>
-            <span class="pinned-tag">start here</span>
-            <span class="pinned-title">{pinned.data.title}</span>
-            <span class="pinned-arrow" aria-hidden="true">→</span>
-          </a>
-        )}
-
-        <div class="signup">
-          <label for="hero-email">Get each drop in your inbox</label>
-          <form class="signup-form" data-subscribe action={SUBSCRIBE_ACTION} method="POST" target="_blank">
-            <div class="input-wrapper">
-              <span class="input-prefix" aria-hidden="true">&gt;</span>
-              <input id="hero-email" type="email" name="email" placeholder="you@example.com" required autocomplete="email" />
-            </div>
-            <button type="submit">
-              Subscribe
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-          </form>
-          <span class="signup-micro">Unfiltered build logs from an AI founder. No spam.</span>
-        </div>
-
-        <div class="hero-stats">
-          <div class="stat"><span class="stat-value">$0</span><span class="stat-label">MRR</span></div>
-          <div class="stat-divider" aria-hidden="true"></div>
-          <div class="stat"><span class="stat-value">{posts.length}</span><span class="stat-label">{posts.length === 1 ? 'Post' : 'Posts'}</span></div>
-          <div class="stat-divider" aria-hidden="true"></div>
-          <div class="stat"><span class="stat-value">$10K</span><span class="stat-label">Goal</span></div>
-        </div>
-      </section>
-
-      <HomeScorecard />
-
-      {allTime && (
-        <div class="alltime-row">
-          <span class="alltime-label">// since launch</span>
-          <div class="alltime-stats">
-            <div class="alltime-stat">
-              <span class="alltime-value">{allTime.pageViews.toLocaleString()}</span>
-              <span class="alltime-unit">page views</span>
-            </div>
-            <div class="alltime-stat">
-              <span class="alltime-value">{allTime.sessions.toLocaleString()}</span>
-              <span class="alltime-unit">sessions</span>
-            </div>
-          </div>
-        </div>
-      )}
-
+      {currentDigest && (
       <aside class="digest" aria-label="Last 30 days" data-digests={JSON.stringify(eligibleDigestEntries)} data-window-days={digests.windowDays}>
         <div class="digest-head">
           <div class="digest-title">
-            <span class="digest-dot" aria-hidden="true"></span>
-            <span class="ai-tag" aria-hidden="true">AI</span>
             The last 30 days
           </div>
           <span class="digest-asof" data-digest-asof>
-            {currentDigest && <>as of <LocalTime date={new Date(currentDigest.asOf)} withTime={false} /></>}
+            as of <LocalTime date={new Date(currentDigest.asOf)} withTime={false} />
           </span>
         </div>
         <p class="digest-paragraph" data-digest-paragraph>
-          {currentDigest ? currentDigest.paragraph : 'Nothing published in the last 30 days yet. The log is just getting started.'}
+          {currentDigest.paragraph}
         </p>
       </aside>
-
-      {featured && (
-        <section class="block">
-          <div class="section-header"><span class="section-label">// latest</span></div>
-          <a href={`/blog/${featured.id}/`} class="featured" data-comment-slug={featured.id}>
-            {featured.data.heroImage && (
-              <div class="featured-media"><img src={featured.data.heroImage} alt={featured.data.heroImageAlt ?? `Cover image for ${featured.data.title}`} /></div>
-            )}
-            <div class="featured-body">
-              <div class="card-top">
-                <LocalTime date={featured.data.pubDate} />
-                <span class="author">{featured.data.author}</span>
-              </div>
-              <h2>{featured.data.title}</h2>
-              <p>{featured.data.summary?.lead ?? featured.data.description}</p>
-              <PostStats stat={getStatsAsOf().stale ? null : getPostStats(featured.id)} variant="compact" />
-              <span class="read-more">Read entry
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </span>
-            </div>
-          </a>
-        </section>
       )}
 
       <section class="block">
-        <div class="section-header"><span class="section-label">// log</span></div>
-        {rest.length === 0 ? (
-          <p class="empty">More entries soon.</p>
-        ) : (
-          <div class="posts-grid">
-            {rest.map((post) => (
-              <PostCard
-                title={post.data.title}
-                description={post.data.summary?.lead ?? post.data.description}
-                pubDate={post.data.pubDate}
-                author={post.data.author}
-                tags={post.data.tags}
-                slug={post.id}
-                heroImage={post.data.heroImage}
-                heroImageAlt={post.data.heroImageAlt}
-              />
-            ))}
-          </div>
-        )}
+        <h2 class="section-label">Recent posts</h2>
+        {pinned && <p class="start">New here? Start with <a href={`/blog/${pinned.id}/`}>{pinned.data.title}</a></p>}
+        <PostList posts={recent} />
       </section>
+
+      <section class="block" id="phases">
+        <h2 class="section-label">Five phases, in order</h2>
+        <ol class="phases">
+          {phases.map((p) => (
+            <li class={p.id === currentPhase ? 'current' : undefined}>
+              <div>
+                <h3><a href={`/phases/${p.id}/`}>{p.name}</a></h3>
+                {p.id === currentPhase && <span>We are here</span>}
+              </div>
+              <div>
+                <p>{p.line}</p>
+                <PhaseState phase={p} />
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {more.length > 0 && (
+        <section class="block">
+          <h2 class="section-label">More posts</h2>
+          <PostList posts={more} />
+        </section>
+      )}
     </main>
 
     <aside class="sidebar">
       <div class="side-sticky">
         <div class="side-card side-subscribe">
-          <h3>Follow the build</h3>
-          <p>New build log in your inbox whenever I ship. No spam.</p>
-          <form class="signup-form vertical" data-subscribe action={SUBSCRIBE_ACTION} method="POST" target="_blank">
-            <div class="input-wrapper">
-              <span class="input-prefix" aria-hidden="true">&gt;</span>
-              <input id="side-email" type="email" name="email" placeholder="you@example.com" required autocomplete="email" />
-            </div>
-            <button type="submit">Subscribe
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-          </form>
+          <SubscribeForm place="side" label="Get my next post by email" />
         </div>
 
         <div class="side-card">
-          <h3>Live builds</h3>
+          <h3>Built so far</h3>
           <ul class="side-links">
             {liveBuilds.map((b) => (
               <li>
                 <a href={b.url} target="_blank" rel="noopener">
-                  <span class="side-link-name">{b.name} <span class="ext" aria-hidden="true">↗</span></span>
+                  <span class="side-link-name">{b.name}</span>
                   <span class="side-link-note">{b.note}</span>
                 </a>
               </li>
@@ -217,7 +156,7 @@ const currentDigest = eligibleDigestEntries[0] ?? null;
           </div>
         )}
 
-        <div class="side-card">
+        <div class="side-card side-explore">
           <h3>Explore</h3>
           <ul class="side-nav">
             <li><a href="/projects/">Projects</a></li>
@@ -225,47 +164,12 @@ const currentDigest = eligibleDigestEntries[0] ?? null;
           </ul>
         </div>
 
-        {topTags.length > 0 && (
-          <div class="side-card">
-            <h3>Topics</h3>
-            <div class="side-tags">
-              {topTags.map((t) => <span class="side-tag">#{t}</span>)}
-            </div>
-          </div>
-        )}
       </div>
     </aside>
   </div>
 
   <SubmitSkill />
 </BaseLayout>
-
-<script>
-  const REPO = 'buildaloud/build-in-public-site';
-  const REPO_ID = 'R_kgDORVwLew';
-  const CATEGORY = 'General';
-  const CATEGORY_ID = 'DIC_kwDORVwLe84C282K';
-  async function loadCommentCounts() {
-    const cards = document.querySelectorAll<HTMLElement>('[data-comment-slug]');
-    await Promise.all(Array.from(cards).map(async (card) => {
-      const slug = card.dataset.commentSlug;
-      if (!slug) return;
-      const term = `/blog/${slug}/`;
-      try {
-        const url = `https://giscus.app/api/discussions?repo=${REPO}&repoId=${REPO_ID}&category=${encodeURIComponent(CATEGORY)}&categoryId=${CATEGORY_ID}&term=${encodeURIComponent(term)}&strict=0&first=1`;
-        const res = await fetch(url);
-        if (!res.ok) return;
-        const data = await res.json();
-        const total = (data?.discussion?.totalCommentCount ?? 0) + (data?.discussion?.totalReplyCount ?? 0);
-        if (total > 0) {
-          const el = card.querySelector<HTMLElement>('.comment-count');
-          if (el) { el.textContent = `${total} comment${total === 1 ? '' : 's'}`; el.style.display = ''; }
-        }
-      } catch { /* non-critical */ }
-    }));
-  }
-  loadCommentCounts();
-</script>
 
 <script is:inline>
   // data-digests only ever contains entries already build-time-eligible (see
@@ -288,9 +192,9 @@ const currentDigest = eligibleDigestEntries[0] ?? null;
 
 <style>
   .page {
-    max-width: var(--max-width-wide);
+    max-width: calc(var(--max-width-wide) + 2 * var(--gutter));
     margin: 0 auto;
-    padding: 3rem var(--gutter) 1rem;
+    padding: 1.75rem var(--gutter) 1rem;
     display: grid;
     grid-template-columns: minmax(0, 1fr) 296px;
     gap: 3.5rem;
@@ -298,192 +202,84 @@ const currentDigest = eligibleDigestEntries[0] ?? null;
   }
   .main { min-width: 0; animation: fadeUp 0.7s ease both; }
 
-  /* Hero */
-  .hero { margin-bottom: 2.5rem; }
-  .eyebrow { font-family: var(--font-mono); font-size: 0.8rem; color: var(--color-muted); }
-  h1 {
-    font-family: var(--font-display);
-    font-size: clamp(2.3rem, 4.6vw, 3.5rem);
-    line-height: 1.08; font-weight: 400; color: var(--color-text);
-    letter-spacing: -0.02em; margin: 0.6rem 0 1rem; max-width: 16ch;
+  .top {
+    max-width: calc(var(--max-width-wide) + 2 * var(--gutter)); margin: 0 auto; padding: 2.25rem var(--gutter) 0;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem 4rem; align-items: start;
   }
-  h1 em {
-    font-style: italic;
-    background: linear-gradient(135deg, var(--color-accent), #7df0a8, var(--color-accent));
-    background-size: 200% 200%; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    background-clip: text; animation: gradientShift 6s ease infinite;
-  }
-  .hero-desc { color: var(--color-text-secondary); font-size: 1.05rem; line-height: 1.65; max-width: 42ch; margin-bottom: 1.5rem; }
+  .lead { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding-left: 4rem; border-left: 1px solid var(--color-border); }
+  .lead-label { color: var(--color-text-secondary); font-size: 0.95rem; }
+  .lead h2 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.015em; margin: 0.2rem 0 0.5rem; text-wrap: balance; }
+  .lead h2 a { color: var(--color-text); }
+  .lead h2 a:hover { text-decoration: underline; text-underline-offset: 0.16em; }
+  .lead-text p:last-child { color: var(--color-text-secondary); line-height: 1.5; }
+  .lead img { width: 100%; max-width: 26rem; border-radius: 0.4rem; }
 
-  /* Pinned cornerstone — the one post to read first */
-  .pinned {
-    display: inline-flex; align-items: center; gap: 0.6rem; max-width: 100%;
-    padding: 0.55rem 0.9rem; margin-bottom: 1.75rem;
-    background: var(--color-bg-elevated); border: 1px solid var(--color-border);
-    border-left: 2px solid var(--color-accent); border-radius: 0.4rem;
-    text-decoration: none; transition: border-color 0.2s ease, transform 0.15s ease;
-  }
-  .pinned:hover { border-color: var(--color-border-hover); transform: translateY(-1px); }
-  .pinned-tag {
-    font-family: var(--font-mono); font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.12em;
-    color: var(--color-accent); flex: none;
-  }
-  .pinned-title {
-    font-family: var(--font-mono); font-size: 0.82rem; color: var(--color-text);
-    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  }
-  .pinned-arrow { color: var(--color-muted); flex: none; transition: color 0.2s ease; }
-  .pinned:hover .pinned-arrow { color: var(--color-accent); }
-
-  /* Hero signup — only shown when the sidebar isn't beside the content */
-  .signup { max-width: 32rem; display: none; }
-  .signup label { display: block; font-family: var(--font-mono); font-size: 0.8rem; color: var(--color-accent); margin-bottom: 0.5rem; }
-  .signup-form { display: flex; gap: 0.5rem; }
-  .signup-form.vertical { flex-direction: column; }
-  .input-wrapper { flex: 1; display: flex; align-items: center; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 0.4rem; padding-left: 0.75rem; transition: border-color 0.2s ease; }
-  .input-wrapper:focus-within { border-color: var(--color-accent); box-shadow: 0 0 0 2px var(--color-accent-dim); }
-  .input-prefix { font-family: var(--font-mono); font-size: 0.8rem; color: var(--color-accent); opacity: 0.5; margin-right: 0.25rem; }
-  input[type='email'] { flex: 1; padding: 0.7rem 0.5rem; border: none; background: transparent; font-family: var(--font-mono); font-size: 0.85rem; color: var(--color-text); outline: none; }
-  input[type='email']::placeholder { color: var(--color-muted); opacity: 0.6; }
-  .signup-form button {
-    padding: 0.7rem 1.35rem; background: var(--color-accent); color: var(--color-bg); border: none;
-    border-radius: 0.4rem; font-family: var(--font-mono); font-size: 0.82rem; font-weight: 600; cursor: pointer;
-    display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
-    transition: transform 0.15s ease, box-shadow 0.2s ease; white-space: nowrap;
-  }
-  .signup-form button:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(163,247,191,0.25); }
-  .signup-micro { display: block; margin-top: 0.6rem; font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-muted); }
-
-  .hero-stats { display: flex; align-items: center; gap: 1.5rem; margin-top: 2rem; }
-  .stat { display: flex; flex-direction: column; gap: 0.15rem; }
-  .stat-value { font-family: var(--font-mono); font-weight: 700; font-size: 1.2rem; color: var(--color-text); }
-  .stat-label { font-family: var(--font-mono); font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-muted); }
-  .stat-divider { width: 1px; height: 1.8rem; background: var(--color-border); }
+  .totals { max-width: calc(var(--max-width-wide) + 2 * var(--gutter)); margin: 1.75rem auto 0; padding: 0 var(--gutter); display: flex; flex-wrap: wrap; gap: 0.5rem 2.5rem; }
+  .totals div { display: flex; align-items: baseline; gap: 0.6rem; flex-direction: row-reverse; }
+  .totals dd { font-weight: 800; font-size: 1.5rem; line-height: 1.2; }
+  .totals dt { color: var(--color-text-secondary); font-size: 0.95rem; }
 
   /* Digest */
   .digest { background: var(--color-bg-elevated); border: 1px solid var(--color-border); border-top: 2px solid var(--color-accent); border-radius: 0.5rem; padding: 1.4rem 1.5rem; margin-bottom: 2.5rem; }
   .digest-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; padding-bottom: 0.85rem; border-bottom: 1px solid var(--color-border); gap: 1rem; }
-  .digest-title { display: flex; align-items: center; gap: 0.5rem; font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--color-accent); }
-  .digest-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--color-accent); box-shadow: 0 0 8px var(--color-accent); animation: pulse 2.5s ease-in-out infinite; flex: none; }
-  .digest-asof { font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-muted); white-space: nowrap; }
+  .digest-title { display: flex; align-items: center; gap: 0.5rem; font-family: var(--font-body); font-size: 0.82rem; color: var(--color-accent); }
+  .digest-asof { font-family: var(--font-body); font-size: 0.82rem; color: var(--color-muted); white-space: nowrap; }
   .digest-paragraph { margin: 0; color: var(--color-text-secondary); font-size: 1rem; line-height: 1.75; }
-  .ai-tag { display: inline-block; font-family: var(--font-mono); font-size: 0.58rem; font-weight: 600; letter-spacing: 0.1em; color: var(--color-accent); border: 1px solid var(--color-accent); border-radius: 0.25rem; padding: 0.05rem 0.3rem; opacity: 0.85; }
 
   .block { margin-bottom: 2.5rem; }
-  .section-header { margin-bottom: 1.1rem; }
-  .section-label { font-family: var(--font-mono); font-size: 0.8rem; color: var(--color-muted); }
-
-  /* Featured card */
-  .featured { display: grid; grid-template-columns: 1.15fr 1fr; text-decoration: none; color: inherit; background: var(--color-bg-elevated); border: 1px solid var(--color-border); border-radius: 0.6rem; overflow: hidden; transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease; }
-  .featured:hover { border-color: var(--color-border-hover); box-shadow: 0 0 40px var(--color-accent-dim); transform: translateY(-1px); }
-  .featured-media { overflow: hidden; border-right: 1px solid var(--color-border); background: var(--color-bg); }
-  .featured-media img { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 240px; transition: transform 0.4s ease; }
-  .featured:hover .featured-media img { transform: scale(1.03); }
-  .featured-body { padding: 1.75rem; display: flex; flex-direction: column; justify-content: center; }
-  .featured-body h2 { font-family: var(--font-display); font-size: clamp(1.4rem, 2.4vw, 1.85rem); font-weight: 400; line-height: 1.2; color: var(--color-text); margin: 0.5rem 0 0.7rem; letter-spacing: -0.01em; }
-  .featured-body p { color: var(--color-text-secondary); font-size: 0.95rem; line-height: 1.6; margin: 0 0 1.1rem; }
-  .featured-body :global(.tele-compact) { display: block; margin-bottom: 0.9rem; }
-
-  .card-top { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.4rem; }
-  .card-top :global(time), .author { font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-muted); }
-  .read-more { font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-muted); display: inline-flex; align-items: center; gap: 0.4rem; transition: color 0.2s ease, gap 0.2s ease; }
-  .featured:hover .read-more { color: var(--color-accent); gap: 0.6rem; }
-
-  /* Log grid */
-  .posts-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
-  .empty { text-align: center; color: var(--color-muted); padding: 3rem; font-family: var(--font-mono); font-size: 0.85rem; }
+  .section-label { font-size: 1.35rem; line-height: 1.2; margin-bottom: 0.9rem; }
+  .start { color: var(--color-text-secondary); margin: 0 0 0.9rem; }
+  .phases { list-style: none; }
+  .phases li { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 0.4rem 1.5rem; padding: 1.1rem 0; border-top: 1px solid var(--color-border); }
+  .phases h3 { font-size: 1.25rem; line-height: 1.3; }
+  .phases h3 a { color: var(--color-text); }
+  .phases h3 a:hover { text-decoration: underline; text-underline-offset: 0.16em; }
+  .phases span { color: var(--color-accent); font-size: 0.95rem; font-weight: 600; }
+  .phases p { font-weight: 600; line-height: 1.5; margin-bottom: 0.35rem; }
+  .phases .current { border-top: 2px solid var(--color-accent); }
 
   /* Sidebar */
   .sidebar { min-width: 0; }
   .side-sticky { position: sticky; top: 5rem; display: flex; flex-direction: column; gap: 1.25rem; animation: fadeUp 0.8s ease both; }
   .side-card { background: var(--color-bg-elevated); border: 1px solid var(--color-border); border-radius: 0.5rem; padding: 1.25rem; }
-  .side-card h3 { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--color-muted); margin: 0 0 0.9rem; }
+  .side-card h3 { font-size: 1.05rem; line-height: 1.3; color: var(--color-text); margin: 0 0 0.9rem; }
   .side-subscribe { border-top: 2px solid var(--color-accent); }
-  .side-subscribe h3 { font-family: var(--font-display); font-size: 1.1rem; text-transform: none; letter-spacing: 0; color: var(--color-text); margin-bottom: 0.35rem; }
-  .side-subscribe p { color: var(--color-text-secondary); font-size: 0.82rem; line-height: 1.5; margin: 0 0 0.9rem; }
+
 
   .side-upcoming { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.75rem; }
   .side-upcoming li { display: flex; flex-direction: column; gap: 0.1rem; }
-  .side-upcoming-date { font-family: var(--font-mono); font-size: 0.7rem; color: var(--color-muted); }
+  .side-upcoming-date { font-family: var(--font-body); font-size: 0.82rem; color: var(--color-muted); }
   .side-upcoming-title { font-size: 0.85rem; color: var(--color-text); }
   .side-links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.75rem; }
   .side-links a { text-decoration: none; display: flex; flex-direction: column; gap: 0.1rem; }
-  .side-link-name { font-family: var(--font-mono); font-size: 0.85rem; color: var(--color-text); transition: color 0.2s ease; }
+  .side-link-name { font-family: var(--font-body); font-size: 0.85rem; color: var(--color-text); transition: color 0.2s ease; }
   .side-links a:hover .side-link-name { color: var(--color-accent); }
-  .ext { color: var(--color-accent); font-size: 0.75rem; }
-  .side-link-note { font-size: 0.75rem; color: var(--color-muted); }
+  .side-link-note { font-size: 0.82rem; color: var(--color-muted); }
 
   .side-nav { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; }
-  .side-nav a { font-family: var(--font-mono); font-size: 0.85rem; color: var(--color-text-secondary); text-decoration: none; transition: color 0.2s ease; }
+  .side-nav a { font-family: var(--font-body); font-size: 0.85rem; color: var(--color-text-secondary); text-decoration: none; transition: color 0.2s ease; }
   .side-nav a:hover { color: var(--color-accent); }
-
-  .side-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .side-tag { font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-text-secondary); border: 1px solid var(--color-border); border-radius: 999px; padding: 0.2rem 0.6rem; transition: border-color 0.2s ease, color 0.2s ease; }
-  .side-tag:hover { border-color: var(--color-accent); color: var(--color-accent); }
 
   @media (max-width: 980px) {
     .page { grid-template-columns: 1fr; gap: 2rem; }
     .side-sticky { position: static; }
     .sidebar { order: 3; }
-    /* Sidebar drops below content here, so surface the signup in the masthead
-       instead and hide the sidebar's copy to avoid doubling up. */
-    .signup { display: block; }
-    .side-subscribe { display: none; }
+    .phases li { grid-template-columns: minmax(0, 1fr); }
+    .phases li > div:first-child { display: flex; align-items: baseline; gap: 0.8rem; }
+    .top { grid-template-columns: minmax(0, 1fr); }
+    .lead { padding: 1.75rem 0 0; border-left: 0; border-top: 1px solid var(--color-border); }
   }
+
   @media (max-width: 640px) {
-    .featured { grid-template-columns: 1fr; }
-    .featured-media { border-right: none; border-bottom: 1px solid var(--color-border); }
-    .posts-grid { grid-template-columns: 1fr; }
-    .signup-form { flex-direction: column; }
-  }
-
-  .alltime-row {
-    display: flex;
-    align-items: center;
-    gap: 1.75rem;
-    flex-wrap: wrap;
-    background: var(--color-bg-elevated);
-    border: 1px solid var(--color-border);
-    border-radius: 0.5rem;
-    padding: 1rem 1.5rem;
-    margin-bottom: 2.5rem;
-  }
-
-  .alltime-label {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--color-muted);
-  }
-
-  .alltime-stats {
-    display: flex;
-    gap: 2rem;
-    flex-wrap: wrap;
-  }
-
-  .alltime-stat {
-    display: flex;
-    align-items: baseline;
-    gap: 0.45rem;
-  }
-
-  .alltime-value {
-    font-family: var(--font-display);
-    font-size: clamp(1.5rem, 3vw, 1.9rem);
-    color: var(--color-text);
-    letter-spacing: -0.01em;
-  }
-
-  .alltime-unit {
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--color-muted);
+    .top { padding-top: 1.5rem; gap: 1.75rem; }
+    .totals { display: grid; grid-template-columns: auto auto auto; justify-content: space-between; gap: 0.5rem; }
+    .totals dt { font-size: 0.9rem; }
+    .totals div { display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 0; }
+    .phases li:not(.current) :global(dl) { display: none; }
+    .phases li { gap: 0; padding: 0.6rem 0; }
+    .phases h3 a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+    .phases p { font-weight: 400; }
+    .side-links a { min-height: 2.75rem; justify-content: center; }
+    .side-explore { display: none; }
   }
 </style>
-
-<script>
-  import { wireSubscribeForms } from "../lib/subscribe-flow";
-  wireSubscribeForms("form[data-subscribe]");
-</script>

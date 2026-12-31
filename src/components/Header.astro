@@ -22,7 +22,7 @@ const navLinks = [
           <line x1="33" y1="50" x2="47" y2="50" stroke="currentColor" stroke-width="1.5" opacity="0.3" />
         </svg>
       </span>
-      <span class="title-text">build<span class="accent">_</span>aloud</span>
+      <span class="title-text">Build Aloud</span>
     </a>
     <div class="nav-right">
       <ul>
@@ -30,7 +30,6 @@ const navLinks = [
           <li><a href={href}>{label}</a></li>
         ))}
       </ul>
-      <span class="status-dot" aria-hidden="true" title="Live"></span>
     </div>
   </nav>
 </header>
@@ -75,15 +74,13 @@ const navLinks = [
   }
 
   .title-text {
-    font-family: var(--font-mono);
-    font-weight: 500;
-    font-size: 0.85rem;
+    font-family: var(--font-body);
+    font-weight: 800;
+    font-size: 1.15rem;
+    white-space: nowrap;
     letter-spacing: -0.01em;
   }
 
-  .accent {
-    color: var(--color-accent);
-  }
 
   .nav-right {
     display: flex;
@@ -102,10 +99,9 @@ const navLinks = [
   ul a {
     text-decoration: none;
     color: var(--color-text-secondary);
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    letter-spacing: 0.03em;
-    text-transform: lowercase;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+
     padding: 0.3rem 0;
     position: relative;
     transition: color 0.2s ease;
@@ -130,12 +126,21 @@ const navLinks = [
     width: 100%;
   }
 
-  .status-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--color-accent);
-    box-shadow: 0 0 6px var(--color-accent);
-    animation: pulse 2.5s ease-in-out infinite;
+  @media (max-width: 480px) {
+    .site-header {
+      padding-block: 0.25rem;
+    }
+
+    .site-title,
+    ul a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+    }
+
+    li:first-child {
+      display: none;
+    }
   }
+
 </style>

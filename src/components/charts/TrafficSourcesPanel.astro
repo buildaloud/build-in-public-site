@@ -38,7 +38,7 @@ const hasSources = sources.length > 0;
 ---
 
 <div class="chart-panel">
-  <span class="chart-panel-label">// where traffic comes from (28d)</span>
+  <span class="chart-panel-label">Where traffic comes from (28 days)</span>
 
   {!hasSplit && !hasSources ? (
     <EmptyPanel label="gathering signal — no traffic-source data yet" />
@@ -111,8 +111,8 @@ const hasSources = sources.length > 0;
 
   .chart-panel-label {
     display: block;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
     color: var(--color-muted);
     margin-bottom: 0.9rem;
   }
@@ -134,8 +134,8 @@ const hasSources = sources.length > 0;
   }
 
   .col-empty {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
     color: var(--color-muted);
     padding: 0.5rem 0;
   }
@@ -184,16 +184,15 @@ const hasSources = sources.length > 0;
   }
 
   .legend-label {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+
     color: var(--color-text-secondary);
   }
 
   .legend-count {
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
     color: var(--color-muted);
   }
 
@@ -205,15 +204,14 @@ const hasSources = sources.length > 0;
     width: 100%;
     min-width: 220px;
     border-collapse: collapse;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
   }
 
   .sources-table th {
     text-align: left;
-    font-size: 0.64rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    font-size: 0.82rem;
+
     color: var(--color-muted);
     padding: 0 0.5rem 0.5rem 0;
     border-bottom: 1px solid var(--color-border);

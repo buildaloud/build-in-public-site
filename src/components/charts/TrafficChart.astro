@@ -48,7 +48,7 @@ const bandWidth = length > 0 ? chartWidth / length : 0;
 
 <div class="chart-panel">
   <div class="chart-panel-head">
-    <span class="chart-panel-label">// traffic (28d)</span>
+    <span class="chart-panel-label">Traffic (28 days)</span>
     <div class="chart-legend">
       <span class="legend-item"><span class="legend-chip legend-chip--views" aria-hidden="true"></span>views</span>
       <span class="legend-item"><span class="legend-chip legend-chip--sessions" aria-hidden="true"></span>sessions</span>
@@ -151,8 +151,8 @@ const bandWidth = length > 0 ? chartWidth / length : 0;
   }
 
   .chart-panel-label {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
     color: var(--color-muted);
   }
 
@@ -165,10 +165,9 @@ const bandWidth = length > 0 ? chartWidth / length : 0;
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+
     color: var(--color-text-secondary);
   }
 
@@ -200,7 +199,7 @@ const bandWidth = length > 0 ? chartWidth / length : 0;
   }
 
   .axis-label {
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: 9px;
     fill: var(--color-muted);
   }
@@ -239,8 +238,8 @@ const bandWidth = length > 0 ? chartWidth / length : 0;
     display: flex;
     flex-direction: column;
     gap: 0.15rem;
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
     color: var(--color-text-secondary);
     pointer-events: none;
     white-space: nowrap;
@@ -258,5 +257,9 @@ const bandWidth = length > 0 ? chartWidth / length : 0;
 
   @media (prefers-reduced-motion: reduce) {
     .crosshair-line { transition: none; }
+  }
+
+  @media (max-width: 640px) {
+    .axis-label { font-size: 13px; }
   }
 </style>

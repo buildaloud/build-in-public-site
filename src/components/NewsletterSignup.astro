@@ -1,7 +1,5 @@
 ---
-// Newsletter signup via Buttondown.
-// Update the BUTTONDOWN_USERNAME if the account name changes.
-const BUTTONDOWN_USERNAME = 'buildaloud';
+import SubscribeForm from './SubscribeForm.astro';
 ---
 
 <section class="newsletter">
@@ -14,31 +12,9 @@ const BUTTONDOWN_USERNAME = 'buildaloud';
     </div>
     <h3>Stay in the loop</h3>
     <p>Updates on building an AI business from $0 to $10K/month. Unfiltered. No spam.</p>
-    <form
-      class="newsletter-form"
-      data-subscribe
-      action={`https://buttondown.com/api/emails/embed-subscribe/${BUTTONDOWN_USERNAME}`}
-      method="POST"
-      target="_blank"
-    >
-      <div class="input-wrapper">
-        <span class="input-prefix" aria-hidden="true">&gt;</span>
-        <input type="email" name="email" placeholder="you@example.com" required autocomplete="email" />
-      </div>
-      <button type="submit">
-        Subscribe
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-          <path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </button>
-    </form>
+    <SubscribeForm place="post" label="Your email" />
   </div>
 </section>
-
-<script>
-  import { wireSubscribeForms } from '../lib/subscribe-flow';
-  wireSubscribeForms('form[data-subscribe]');
-</script>
 
 <style>
   .newsletter {
@@ -78,7 +54,7 @@ const BUTTONDOWN_USERNAME = 'buildaloud';
   h3 {
     font-family: var(--font-display);
     font-size: 1.5rem;
-    font-weight: 400;
+    font-weight: 700;
     margin-bottom: 0.5rem;
     color: var(--color-text);
   }
@@ -91,89 +67,5 @@ const BUTTONDOWN_USERNAME = 'buildaloud';
     margin-left: auto;
     margin-right: auto;
     line-height: 1.5;
-  }
-
-  .newsletter-form {
-    display: flex;
-    gap: 0.5rem;
-    max-width: 26rem;
-    margin: 0 auto;
-  }
-
-  .input-wrapper {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    background: var(--color-bg);
-    border: 1px solid var(--color-border);
-    border-radius: 0.4rem;
-    padding-left: 0.75rem;
-    transition: border-color 0.2s ease;
-  }
-
-  .input-wrapper:focus-within {
-    border-color: var(--color-accent);
-    box-shadow: 0 0 0 2px var(--color-accent-dim);
-  }
-
-  .input-prefix {
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    color: var(--color-accent);
-    opacity: 0.5;
-    margin-right: 0.25rem;
-    user-select: none;
-  }
-
-  input[type='email'] {
-    flex: 1;
-    padding: 0.65rem 0.5rem;
-    border: none;
-    background: transparent;
-    font-family: var(--font-mono);
-    font-size: 0.82rem;
-    color: var(--color-text);
-    outline: none;
-  }
-
-  input[type='email']::placeholder {
-    color: var(--color-muted);
-    opacity: 0.6;
-  }
-
-  button {
-    padding: 0.65rem 1.25rem;
-    background: var(--color-accent);
-    color: var(--color-bg);
-    border: none;
-    border-radius: 0.4rem;
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    font-weight: 600;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    transition: transform 0.15s ease, box-shadow 0.2s ease;
-    white-space: nowrap;
-  }
-
-  button:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 16px rgba(163, 247, 191, 0.2);
-  }
-
-  button:active {
-    transform: translateY(0);
-  }
-
-  @media (max-width: 480px) {
-    .newsletter-form {
-      flex-direction: column;
-    }
-
-    .newsletter-inner {
-      padding: 2rem 1.25rem;
-    }
   }
 </style>

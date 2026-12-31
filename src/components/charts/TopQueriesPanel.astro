@@ -18,7 +18,7 @@ const barScale = scaleLinear([0, maxClicks], [0, 100]);
 ---
 
 <div class="chart-panel">
-  <span class="chart-panel-label">// what people search (28d)</span>
+  <span class="chart-panel-label">What people search (28 days)</span>
 
   {queries.length === 0 ? (
     <EmptyPanel label="gathering signal — no queries ranking yet" />
@@ -65,8 +65,8 @@ const barScale = scaleLinear([0, maxClicks], [0, 100]);
 
   .chart-panel-label {
     display: block;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
     color: var(--color-muted);
     margin-bottom: 0.9rem;
   }
@@ -79,15 +79,14 @@ const barScale = scaleLinear([0, maxClicks], [0, 100]);
     width: 100%;
     min-width: 420px;
     border-collapse: collapse;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
   }
 
   .queries-table th {
     text-align: left;
-    font-size: 0.64rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    font-size: 0.82rem;
+
     color: var(--color-muted);
     padding: 0 0.5rem 0.5rem 0;
     border-bottom: 1px solid var(--color-border);

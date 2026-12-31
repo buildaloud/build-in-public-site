@@ -1,0 +1,196 @@
+---
+import { getCollection } from 'astro:content';
+import { completeDays, siteSummary, topPosts, type DailyViews, type SiteSnapshot } from '../utils/home-stats';
+import { buildLinePath, formatTickLabel, niceTicks, scaleLinear } from './charts/chart-math';
+import { formatDateShort } from '../utils/dates';
+import rawNow from '../data/stats.json';
+import rawJuly from '../data/stats-july.json';
+
+type Snapshot = SiteSnapshot & {
+  dailySite?: DailyViews[];
+  organicSplit?: { organic: number; direct: number; referral: number; other: number };
+  allTime?: { pageViews: number; sessions: number };
+};
+const nowSnap = rawNow as unknown as Snapshot;
+const julySnap = rawJuly as unknown as Snapshot;
+const now = siteSummary(nowSnap);
+const july = siteSummary(julySnap);
+
+const count = (v: number | null) => v?.toLocaleString() ?? 'n/a';
+const seconds = (v: number | null) => (v === null ? 'n/a' : `${Math.round(v)}s`);
+const decimal = (v: number | null) => v?.toFixed(1) ?? 'n/a';
+const rows = [
+  ['Page views', count(now.views), count(july.views)],
+  ['Visitors', count(now.visitors), count(july.visitors)],
+  ['Average visit length', seconds(now.visitSeconds), seconds(july.visitSeconds)],
+  ['Shown in Google', count(now.shown), count(july.shown)],
+  ['Clicks from Google', count(now.clicks), count(july.clicks)],
+  ['Average Google position', decimal(now.position), decimal(july.position)],
+  ['Email subscribers', count(now.subscribers), count(july.subscribers)],
+];
+
+const W = 340;
+const H = 170;
+const PAD = { left: 28, right: 6, top: 22, bottom: 24 };
+const series = [
+  { key: 'july', days: completeDays(julySnap.dailySite, julySnap.generatedAt) },
+  { key: 'now', days: completeDays(nowSnap.dailySite, nowSnap.generatedAt) },
+];
+const wasOffline = series[1].days.some((d) => d.date < '2026-12-23');
+const highest = Math.max(1, ...series.flatMap((s) => s.days.map((d) => d.pageViews)));
+const top = Math.ceil(highest / 20) * 20;
+const y = scaleLinear([0, top], [H - PAD.bottom, PAD.top]);
+const ticks = niceTicks(top, 5);
+const panels = series
+  .filter((s) => s.days.length > 1)
+  .map((s) => {
+    const x = scaleLinear([0, s.days.length - 1], [PAD.left, W - PAD.right]);
+    const points = s.days.map((d, i) => ({ x: x(i), y: y(d.pageViews), views: d.pageViews, label: formatTickLabel(d.date) }));
+    return { ...s, points, path: buildLinePath(points), peak: points.reduce((a, b) => (b.views > a.views ? b : a)) };
+  });
+
+const posts = await getCollection('blog');
+const titles = new Map(posts.map((p) => [p.id, p.data.title]));
+const read = topPosts(nowSnap.postStats?.byPost ?? {}, 6).filter((p) => titles.has(p.slug));
+const mostViews = read[0]?.views ?? 1;
+
+const split = nowSnap.organicSplit;
+const sources = split
+  ? [
+      { label: 'Direct', value: split.direct },
+      { label: 'External links', value: split.referral },
+      { label: 'Google search', value: split.organic },
+      { label: 'Other', value: split.other },
+    ]
+  : [];
+const allVisits = Math.max(1, sources.reduce((sum, s) => sum + s.value, 0));
+---
+
+<section class="numbers" aria-labelledby="numbers-title">
+  <div class="top">
+    <h2 id="numbers-title">Search and visits</h2>
+    <a href="/stats/">See full stats</a>
+  </div>
+
+  <div class="pair">
+    <table>
+      <caption>Each column covers 28 days</caption>
+      <thead><tr><td></td><th scope="col">Now</th><th scope="col">July</th></tr></thead>
+      <tbody>
+        {rows.map(([label, a, b]) => <tr><th scope="row">{label}</th><td>{a}</td><td>{b}</td></tr>)}
+      </tbody>
+    </table>
+
+    <div class="stack wide-only">
+      {sources.length > 0 && (
+        <div>
+          <h3>Visits by source</h3>
+          <ul class="bars">
+            {sources.map((s) => (
+              <li><span>{s.label}</span><b>{s.value}</b><i style={`--w:${(s.value / allVisits) * 100}%`}></i></li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {nowSnap.allTime && (
+        <div>
+          <h3>Since launch</h3>
+          <p class="launch"><b>{nowSnap.allTime.pageViews.toLocaleString()}</b> page views <b>{nowSnap.allTime.sessions.toLocaleString()}</b> visits</p>
+        </div>
+      )}
+    </div>
+  </div>
+
+  {panels.length === 2 && (
+    <div class="daily">
+      <h3>Busiest day: {panels[0].peak.views} views in July, {panels[1].peak.views} now</h3>
+      <p class="note">Page views per day, same scale.{wasOffline && ' The site was offline until about December 23.'}</p>
+      <div class="pair">
+        {panels.map((p) => (
+          <svg class={p.key} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Page views per day, ${p.points[0].label} to ${p.points[p.points.length - 1].label}. Highest: ${p.peak.views}.`}>
+            {ticks.map((t) => (
+              <>
+                <line x1={PAD.left} x2={W - PAD.right} y1={y(t)} y2={y(t)} />
+                <text x={PAD.left - 7} y={y(t) + 4} text-anchor="end">{t}</text>
+              </>
+            ))}
+            <path d={p.path} />
+            {p.points.map((d) => (
+              <g class="day">
+                <title>{d.label}: {d.views}</title>
+                <rect x={d.x - 6} y="0" width="12" height={H - PAD.bottom} />
+                <circle cx={d.x} cy={d.y} r="4" />
+              </g>
+            ))}
+            <text class="peak" x={p.peak.x} y={p.peak.y - 8} text-anchor="middle">{p.peak.views}</text>
+            <text x={PAD.left} y={H - 5}>{p.points[0].label}</text>
+            <text x={W - PAD.right} y={H - 5} text-anchor="end">{p.points[p.points.length - 1].label}</text>
+          </svg>
+        ))}
+      </div>
+    </div>
+  )}
+
+  {read.length > 0 && (
+    <div class="read wide-only">
+      <h3>The most read post got {read[0].views} views</h3>
+      <p class="note">Views per post, 28 days to {formatDateShort(new Date(nowSnap.generatedAt))}</p>
+      <ol class="bars">
+        {read.map((p) => (
+          <li><a href={`/blog/${p.slug}/`}>{titles.get(p.slug)}</a><b>{p.views}</b><i style={`--w:${(p.views / mostViews) * 100}%`}></i></li>
+        ))}
+      </ol>
+    </div>
+  )}
+</section>
+
+<style>
+  .numbers { background: var(--color-bg-elevated); border-radius: 0.5rem; padding: 1.5rem; margin-bottom: 2.5rem; display: grid; gap: 1.75rem; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .top a { font-size: 0.9rem; font-weight: 600; }
+  h2 { font-size: 1.35rem; line-height: 1.2; }
+  h3 { font-size: 1.05rem; line-height: 1.3; }
+  .note, caption, .launch { color: var(--color-text-secondary); font-size: 0.9rem; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 2.25rem; }
+  .pair:has(table) { grid-template-columns: 1.15fr 1fr; }
+  .stack { display: grid; gap: 1.5rem; align-content: start; }
+
+  table { width: 100%; border-collapse: collapse; }
+  caption { text-align: left; }
+  tr > * { padding: 0.42rem 0; text-align: right; font-weight: 400; border-bottom: 1px solid var(--color-border); }
+  thead tr > * { color: var(--color-text-secondary); font-size: 0.9rem; }
+  tbody th { text-align: left; font-size: 0.93rem; }
+  td { width: 3.4rem; }
+  tbody td:nth-child(2) { font-weight: 700; font-size: 1.1rem; }
+  tbody td:nth-child(3) { color: var(--color-text-secondary); }
+
+  .bars { list-style: none; }
+  .bars li { display: grid; grid-template-columns: 1fr auto; gap: 0.3rem 1rem; padding: 0.4rem 0; font-size: 0.95rem; line-height: 1.35; }
+  .bars i { grid-column: 1 / -1; height: 6px; border-radius: 0 3px 3px 0; background: linear-gradient(var(--color-series-views) 0 0) 0 / var(--w) 100% no-repeat, var(--color-border); }
+  .bars a { color: var(--color-text); }
+  .bars a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+  .launch b { color: var(--color-text); font-size: 1.35rem; }
+  .launch b + b { margin-left: 0.9rem; }
+  .read .bars { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem 2.25rem; margin-top: 0.5rem; }
+  .read li { align-content: end; }
+
+  .daily .pair { margin-top: 0.6rem; }
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  line { stroke: var(--color-border); }
+  text { fill: var(--color-text-secondary); font-size: 12px; }
+  .peak { fill: var(--color-text); font-size: 15px; font-weight: 700; }
+  path { fill: none; stroke: var(--series); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .july { --series: var(--color-text-secondary); }
+  .now { --series: var(--color-series-views); }
+  .day rect { fill: transparent; }
+  .day circle { fill: var(--series); opacity: 0; }
+  .day:hover circle { opacity: 1; }
+
+  @media (max-width: 640px) {
+    .numbers { padding: 1.1rem; }
+    .wide-only { display: none; }
+    .top a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+    .numbers { gap: 1.25rem; }
+    .pair, .pair:has(table), .read .bars { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

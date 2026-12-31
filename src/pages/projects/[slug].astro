@@ -59,8 +59,8 @@ const asOf = getStatsAsOf();
     {posts.length > 0 && (
       <aside class="proj-telemetry" aria-label="Project telemetry">
         <div class="proj-telemetry-head">
-          <span class="proj-telemetry-label">// telemetry</span>
-          <a href="/stats/" class="proj-telemetry-link">full readout →</a>
+          <span class="proj-telemetry-label">Telemetry</span>
+          <a href="/stats/" class="proj-telemetry-link">All stats</a>
         </div>
         <dl class="proj-telemetry-grid">
           <div><dt>views 28d</dt><dd>{rollup.totalPageviews.toLocaleString()}</dd></div>
@@ -73,7 +73,7 @@ const asOf = getStatsAsOf();
 
     <section class="posts-section">
       <div class="section-head">
-        <span class="section-label">// posts</span>
+        <span class="section-label">Posts</span>
         <span class="section-count">{posts.length}</span>
       </div>
 
@@ -106,8 +106,8 @@ const asOf = getStatsAsOf();
   }
 
   .back-link {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
     color: var(--color-muted);
     text-decoration: none;
     transition: color 0.2s ease;
@@ -132,12 +132,11 @@ const asOf = getStatsAsOf();
   }
 
   .status-badge {
-    font-family: var(--font-mono);
-    font-size: 0.65rem;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
     padding: 0.15rem 0.5rem;
     border-radius: 0.25rem;
-    letter-spacing: 0.04em;
-    text-transform: lowercase;
+
   }
 
   .status-badge.status-active {
@@ -160,15 +159,15 @@ const asOf = getStatsAsOf();
   }
 
   .builders {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
     color: var(--color-muted);
   }
 
   h1 {
     font-family: var(--font-display);
     font-size: clamp(2rem, 5vw, 2.8rem);
-    font-weight: 400;
+    font-weight: 700;
     color: var(--color-text);
     letter-spacing: -0.02em;
     margin-bottom: 0.75rem;
@@ -197,8 +196,8 @@ const asOf = getStatsAsOf();
   }
 
   .tag {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
     color: var(--color-accent);
     opacity: 0.7;
   }
@@ -209,8 +208,8 @@ const asOf = getStatsAsOf();
   }
 
   .proj-link {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
     color: var(--color-accent);
     opacity: 0.8;
     text-decoration: none;
@@ -239,14 +238,14 @@ const asOf = getStatsAsOf();
   }
 
   .proj-telemetry-label {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
     color: var(--color-muted);
   }
 
   .proj-telemetry-link {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
     color: var(--color-accent);
     opacity: 0.8;
     text-decoration: none;
@@ -263,10 +262,9 @@ const asOf = getStatsAsOf();
   }
 
   .proj-telemetry-grid dt {
-    font-family: var(--font-mono);
-    font-size: 0.6rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+
     color: var(--color-muted);
     margin-bottom: 0.2rem;
   }
@@ -280,8 +278,8 @@ const asOf = getStatsAsOf();
 
   .proj-telemetry-asof {
     margin: 0.9rem 0 0;
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
     color: var(--color-muted);
     opacity: 0.7;
   }
@@ -295,15 +293,15 @@ const asOf = getStatsAsOf();
   }
 
   .section-label {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
     color: var(--color-muted);
-    letter-spacing: 0.02em;
+
   }
 
   .section-count {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
     color: var(--color-border-hover);
     background: var(--color-surface);
     padding: 0.1rem 0.4rem;
@@ -317,7 +315,7 @@ const asOf = getStatsAsOf();
   }
 
   .empty {
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: 0.85rem;
     color: var(--color-muted);
     padding: 2rem 0;

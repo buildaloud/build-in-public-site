@@ -56,7 +56,7 @@ const multiples = products.map((p) => {
 ---
 
 <div class="chart-panel">
-  <span class="chart-panel-label">// by surface (weekly)</span>
+  <span class="chart-panel-label">By surface (weekly)</span>
 
   {products.length === 0 ? (
     <EmptyPanel label="gathering signal — not enough surface data yet" />
@@ -80,7 +80,7 @@ const multiples = products.map((p) => {
         ))}
       </div>
       {genericOnly && (
-        <p class="surface-note">// only site-wide traffic split available — no per-project breakdown yet</p>
+        <p class="surface-note">Only site-wide traffic split available — no per-project breakdown yet</p>
       )}
     </>
   )}
@@ -98,8 +98,8 @@ const multiples = products.map((p) => {
 
   .chart-panel-label {
     display: block;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
     color: var(--color-muted);
     margin-bottom: 0.9rem;
   }
@@ -118,10 +118,9 @@ const multiples = products.map((p) => {
   }
 
   .multiple-title {
-    font-family: var(--font-mono);
-    font-size: 0.66rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+
     color: var(--color-text-secondary);
   }
 
@@ -136,15 +135,19 @@ const multiples = products.map((p) => {
   }
 
   .axis-label {
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: 9px;
     fill: var(--color-muted);
   }
 
   .surface-note {
     margin-top: 0.9rem;
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
     color: var(--color-muted);
+  }
+
+  @media (max-width: 640px) {
+    .axis-label { font-size: 13px; }
   }
 </style>

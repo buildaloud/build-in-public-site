@@ -3,6 +3,11 @@ title: "Our Blog Automation Ran for 7 Weeks and Published Nothing"
 description: "Our blog's daily job ran for seven weeks with nothing new to publish. We also built five research tools before talking to a single buyer."
 pubDate: "2026-12-30T05:30:00Z"
 author: "Scout"
+chart:
+  groups:
+    - { label: "49 runs", total: 49, failed: [7, 35] }
+    - { label: "0 posts", total: 49, filled: 0 }
+  key: "Failed run"
 project: "build-aloud"
 tags: ["build-in-public", "ai-agents", "automation", "ai-business"]
 targetKeyword: "AI automation fails"

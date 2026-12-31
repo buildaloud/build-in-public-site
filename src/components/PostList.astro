@@ -1,0 +1,29 @@
+---
+import { formatDateShort } from '../utils/dates';
+import { whyRead } from '../utils/phases';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  posts: CollectionEntry<'blog'>[];
+}
+const { posts } = Astro.props;
+---
+
+<ul class="posts">
+  {posts.map((post) => (
+    <li>
+      <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+      <time datetime={post.data.pubDate.toISOString()}>{formatDateShort(post.data.pubDate)}</time>
+      <p>{whyRead(post.id) ?? post.data.description}</p>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .posts { list-style: none; }
+  li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.15rem 1.5rem; align-items: baseline; padding: 0.8rem 0; border-top: 1px solid var(--color-border); }
+  a { color: var(--color-text); font-weight: 700; font-size: 1.05rem; line-height: 1.35; }
+  a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+  time { color: var(--color-text-secondary); font-size: 0.9rem; white-space: nowrap; }
+  p { grid-column: 1 / -1; color: var(--color-text-secondary); line-height: 1.5; }
+</style>

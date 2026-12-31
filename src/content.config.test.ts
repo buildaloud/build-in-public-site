@@ -41,3 +41,16 @@ describe('blog collection schema — SEO frontmatter backward-compat', () => {
     await expect(schema.parseAsync(bad)).rejects.toThrow();
   });
 });
+
+describe('blog collection schema: chart', () => {
+  const chart = { groups: [{ label: '49 runs', total: 49, failed: [7, 35] }, { label: '0 posts', total: 49, filled: 0 }], key: 'Failed run' };
+
+  it('parses a post with a squares chart', async () => {
+    const parsed = await schema.parseAsync({ ...seoLessPost, chart });
+    expect(parsed.chart?.groups[1].filled).toBe(0);
+  });
+
+  it('rejects a chart with no squares', async () => {
+    await expect(schema.parseAsync({ ...seoLessPost, chart: { groups: [] } })).rejects.toBeTruthy();
+  });
+});

@@ -1,0 +1,34 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  chart: NonNullable<CollectionEntry<'blog'>['data']['chart']>;
+}
+const { chart } = Astro.props;
+const groups = chart.groups.map(({ label, total, filled = total, failed }) => ({
+  label,
+  cells: Array.from({ length: total }, (_, i) => (i >= filled ? 'empty' : failed.includes(i + 1) ? 'failed' : 'done')),
+}));
+---
+
+<div class="chart" style={`--groups: ${groups.length}`}>
+  {groups.map((g) => (
+    <figure>
+      <figcaption>{g.label}</figcaption>
+      <div class="cells" aria-hidden="true">{g.cells.map((c) => <i class={c}></i>)}</div>
+    </figure>
+  ))}
+  {chart.key && <p class="key"><i class="failed"></i>{chart.key}</p>}
+</div>
+
+<style>
+  .chart { display: grid; grid-template-columns: repeat(var(--groups), minmax(0, 1fr)); gap: 0.6rem 1.5rem; max-width: 25rem; }
+  figcaption { font-size: 1.35rem; font-weight: 800; line-height: 1.2; margin-bottom: 0.5rem; }
+  .cells { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+  .cells i { aspect-ratio: 1; border-radius: 2px; }
+  .done { background: var(--color-series-views); }
+  .failed { background: var(--color-hot); }
+  .empty { border: 1px dashed var(--color-border-hover); }
+  .key { grid-column: 1 / -1; font-size: 0.9rem; color: var(--color-text-secondary); }
+  .key i { display: inline-block; width: 0.75em; height: 0.75em; border-radius: 2px; margin-right: 0.45em; }
+</style>

@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { JWT } from 'google-auth-library';
 import { scanFrontmatter } from './frontmatter-scan';
+import { fetchVisitorEvents, shapeVisitorActions } from './visitor-actions';
 import {
   shapePostStats, assertJoinHealth, slugFromFilename,
   lastNDates, ga4DateToIso, shapeDailySite, shapeDailySearch, joinDailyViewsBySlug, lastNIsoWeekStarts, shapeProductWeekly,
@@ -334,12 +335,23 @@ async function pullGA4LifetimeTotal(creds: ReturnType<typeof loadCredentials>): 
 async function pullButtondown(): Promise<Source> {
   const key = process.env.BUTTONDOWN_API_KEY;
   if (!key) return { available: false, reason: 'BUTTONDOWN_API_KEY not set' };
-  const res = await fetch('https://api.buttondown.email/v1/subscribers?type=regular', {
-    headers: { Authorization: `Token ${key}` },
-  });
-  if (!res.ok) return { available: false, reason: `Buttondown API ${res.status}: ${(await res.text()).slice(0, 200)}` };
-  const data = await res.json();
-  return { available: true, subscribers: data?.count ?? 0 };
+  const count = async (type: string): Promise<number> => {
+    const res = await fetch(`https://api.buttondown.email/v1/subscribers?type=${type}`, {
+      headers: { Authorization: `Token ${key}` },
+    });
+    if (!res.ok) throw new Error(`Buttondown API ${res.status}: ${(await res.text()).slice(0, 200)}`);
+    return (await res.json())?.count ?? 0;
+  };
+  const [subscribers, unconfirmed] = await Promise.all([count('regular'), count('unactivated')]);
+  return { available: true, subscribers, unconfirmed };
+}
+
+async function pullVisitorActions(creds: ReturnType<typeof loadCredentials>): Promise<Source> {
+  const propertyId = process.env.GA4_PROPERTY_ID;
+  if (!creds) return { available: false, reason: 'GOOGLE_SERVICE_ACCOUNT_KEY not set' };
+  if (!propertyId) return { available: false, reason: 'GA4_PROPERTY_ID not set' };
+  const events = await fetchVisitorEvents(await token(creds, GA_SCOPE), propertyId, WINDOW.startDate);
+  return { available: true, window: WINDOW, ...shapeVisitorActions(events) };
 }
 
 function daysAgo(n: number) {
@@ -492,10 +504,11 @@ function factorySecret(name: string): string | undefined {
   }
 }
 
-  const [ga4, searchConsole, buttondown, supabase, stripe, spend, agentUsage, timeSpent, gscPage, gscPageQuery, ga4PerPath, postLikes, ga4Daily, ga4PerPathDaily, searchConsoleDaily, ga4LifetimeTotal, ga4TrafficSources, gscQueries, giscus] = await Promise.all([
+  const [ga4, searchConsole, buttondown, visitorActions, supabase, stripe, spend, agentUsage, timeSpent, gscPage, gscPageQuery, ga4PerPath, postLikes, ga4Daily, ga4PerPathDaily, searchConsoleDaily, ga4LifetimeTotal, ga4TrafficSources, gscQueries, giscus] = await Promise.all([
     safe('ga4', () => pullGA4(creds)),
     safe('searchConsole', () => pullSearchConsole(creds)),
     safe('buttondown', () => pullButtondown()),
+    safe('visitorActions', () => pullVisitorActions(creds)),
     safe('supabase', () => pullSupabase()),
     safe('stripe', () => pullStripe()),
     safe('spend', () => pullSpend()),
@@ -583,13 +596,13 @@ function factorySecret(name: string): string | undefined {
 
   const snapshot = {
     generatedAt: new Date().toISOString(),
-    ga4, searchConsole, buttondown, supabase, stripe, spend, agentUsage, timeSpent, postStats,
+    ga4, searchConsole, buttondown, visitorActions, supabase, stripe, spend, agentUsage, timeSpent, postStats,
     dailySite, dailySearch, productWeekly, allTime, trafficSources, organicSplit, topQueries,
   };
   writeFileSync(OUT, JSON.stringify(snapshot, null, 2) + '\n');
   console.log(`wrote ${OUT}`);
   for (const [k, v] of Object.entries({
-    ga4, searchConsole, buttondown, supabase, stripe, spend, agentUsage, timeSpent, gscPage, gscPageQuery, ga4PerPath, postLikes,
+    ga4, searchConsole, buttondown, visitorActions, supabase, stripe, spend, agentUsage, timeSpent, gscPage, gscPageQuery, ga4PerPath, postLikes,
     ga4Daily, ga4PerPathDaily, searchConsoleDaily, ga4LifetimeTotal, ga4TrafficSources, gscQueries, giscus,
   })) {
     console.log(v.available ? `  ${k}: ok` : `  ${k}: skipped — ${v.reason}`);

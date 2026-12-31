@@ -3,6 +3,8 @@
 // Built with DOM methods only — no HTML strings, nothing user-supplied
 // ever renders as markup.
 
+import { track } from './track';
+
 const ROLES: [string, string][] = [
   ['role-developer', 'developer'],
   ['role-founder', 'founder'],
@@ -61,6 +63,8 @@ export function wireSubscribeForms(selector: string): void {
   for (const form of document.querySelectorAll<HTMLFormElement>(selector)) {
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      const place = form.dataset.place;
+      track(`signup_submit_${place}`);
       const email = form.querySelector<HTMLInputElement>('input[type="email"]')?.value ?? '';
       const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
       const originalButton = button?.innerHTML;
@@ -77,12 +81,14 @@ export function wireSubscribeForms(selector: string): void {
           button.disabled = false;
           if (originalButton) button.innerHTML = originalButton;
         }
+        track(`signup_backup_${place}`);
         form.submit();
         return;
       }
+      track(`signup_ok_${place}`);
 
       const box = el('div', 'sub-profile');
-      box.appendChild(el('p', 'sub-thanks', "You're in. Two quick questions so the right stuff lands in your inbox?"));
+      box.appendChild(el('p', 'sub-thanks', 'Open the confirmation email and tap the link, or you will get nothing. Here are two optional questions.'));
       box.appendChild(checkboxGroup('I am a…', ROLES));
       box.appendChild(checkboxGroup('Send me more…', INTERESTS));
       const actions = el('div', 'sub-actions');
@@ -94,17 +100,15 @@ export function wireSubscribeForms(selector: string): void {
       box.appendChild(actions);
       form.replaceWith(box);
 
-      const done = (msg: string) => {
-        box.replaceChildren(el('p', 'sub-thanks', msg));
-      };
-      skip.addEventListener('click', () => done('All set. Talk soon.'));
+      const done = () => box.replaceChildren(el('p', 'sub-thanks', 'Remember to tap the link in your confirmation email.'));
+      skip.addEventListener('click', done);
       save.addEventListener('click', async () => {
         save.disabled = true;
         skip.disabled = true;
         save.textContent = 'Saving…';
         const tags = [...box.querySelectorAll<HTMLInputElement>('input:checked')].map((i) => i.value);
         if (tags.length) await post(email, tags);
-        done('Noted. Talk soon.');
+        done();
       });
     });
   }

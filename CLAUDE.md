@@ -55,6 +55,13 @@ heroImage: "/images/foo.jpg"  # optional
 - `tags` — Optional. Array of lowercase strings for categorization.
 - `draft` — Optional. Set to `true` to prevent the post from publishing.
 - `heroImage` — Optional. Path to an image in `public/images/`.
+- `chart` — Optional. Squares shown beside the latest post on the homepage. Without it, the hero image shows. Example: `2026-12-30-why-ai-automation-fails.md`.
+
+### Put the post in a phase
+
+Add the post to one phase in `src/data/phases.ts` with a one-line reason to read it, taken from a fact in the post. A post in no phase still appears on the homepage, under "More posts".
+
+When a phase moves forward, update its `now` and `next` lines and `currentPhase` in the same file.
 
 ### Content Guidelines
 

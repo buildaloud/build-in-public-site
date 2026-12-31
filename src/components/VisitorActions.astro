@@ -1,0 +1,34 @@
+---
+import type { VisitorActions } from '../../scripts/stats/visitor-actions';
+import rawStats from '../data/stats.json';
+
+const { visitorActions, buttondown } = rawStats as unknown as {
+  visitorActions?: Partial<VisitorActions>;
+  buttondown?: { unconfirmed?: number };
+};
+const { guesses, signups } = visitorActions ?? {};
+const rows = guesses && signups
+  ? [
+      ['First dollar guesses', Object.values(guesses).reduce((sum, n) => sum + n, 0)],
+      ['Pressed Subscribe', signups.submit],
+      ['Accepted by our form', signups.ok],
+      ['Sent through the backup form', signups.backup],
+      ['Have not confirmed yet', buttondown?.unconfirmed ?? 'n/a'],
+    ]
+  : [];
+---
+
+{rows.length > 0 && (
+  <section class="actions">
+    <h2>What visitors did</h2>
+    <dl>{rows.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+  </section>
+)}
+
+<style>
+  .actions { margin-bottom: 2.5rem; }
+  h2 { font-size: 1.35rem; margin-bottom: 0.6rem; }
+  dl { max-width: 32rem; }
+  div { display: flex; justify-content: space-between; padding: 0.5rem 0; border-top: 1px solid var(--color-border); }
+  dd { font-weight: 700; }
+</style>
